@@ -465,8 +465,10 @@ footer .content .media-icons a {
   transition: all 0.3s ease;
 }
 
-footer .content .media-icons a i {
+footer .content .media-icons a i,
+footer .content .media-icons a svg {
   color: #ffffff;
+  fill: currentColor;
 }
 
 .content .media-icons a:hover {
@@ -474,8 +476,10 @@ footer .content .media-icons a i {
   color: #eb2f06;
 }
 
-.content .media-icons a:hover i {
+.content .media-icons a:hover i,
+.content .media-icons a:hover svg {
   color: #eb2f06;
+  fill: currentColor;
 }
 
 footer .bottom {

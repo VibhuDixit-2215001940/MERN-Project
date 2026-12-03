@@ -253,19 +253,28 @@
       </div>
       <div class="right box">
         <div class="topic">Get Notifications</div>
-        <form id="newsletter-form" method="post">
+        <form id="newsletter-form" method="post" action="/subscribe">
           <input type="email" placeholder="Enter email address" name="email" required>
           <input type="submit" value="Send">
+          <span id="msg"></span>
         </form>
-        <span id="msg"></span>
-          <div class="media-icons">
-            <a href="https://www.facebook.com/groups/2792504170785222/"><i class="fab fa-facebook-f"></i></a>
-            <a href="https://www.instagram.com/agranagarnigam/"><i class="fab fa-instagram"></i></a>
-            <a href="https://twitter.com/agranagarnigam?lang=en"><i class="fab fa-twitter"></i></a>
-            <a href="https://www.youtube.com/user/narendramodi"><i class="fab fa-youtube"></i></a>
-            <a href="https://www.linkedin.com/company/nagar-palika-nigam/about/"><i class="fab fa-linkedin-in"></i></a>
-          </div>
-        </form>
+        <div class="media-icons">
+          <a href="https://www.facebook.com/groups/2792504170785222/" aria-label="Facebook" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.5 1.6-1.5H16.8V4.1C16.4 4 15.3 4 14 4c-2.7 0-4.5 1.6-4.5 4.6V11H7v3h2.5v8h4z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/agranagarnigam/" aria-label="Instagram" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm5 5.2A4.8 4.8 0 1 0 16.8 12 4.8 4.8 0 0 0 12 7.2zm0 7.9A3.1 3.1 0 1 1 15.1 12 3.1 3.1 0 0 1 12 15.1zm5.2-8.9a1.15 1.15 0 1 0 1.15 1.15A1.15 1.15 0 0 0 17.2 6.2z"/></svg>
+          </a>
+          <a href="https://twitter.com/agranagarnigam?lang=en" aria-label="Twitter" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M22 5.8c-.7.3-1.5.5-2.3.6A4 4 0 0 0 21.4 4a8 8 0 0 1-2.6 1 4 4 0 0 0-6.9 3.7A11.4 11.4 0 0 1 3.2 4.5a4 4 0 0 0 1.3 5.4 4 4 0 0 1-1.8-.5v.1a4 4 0 0 0 3.2 4 4 4 0 0 1-1.8.1 4 4 0 0 0 3.8 2.8A8.1 8.1 0 0 1 2 18.5 11.4 11.4 0 0 0 8.1 20c7.4 0 11.4-6.1 11.4-11.4v-.5A8 8 0 0 0 22 5.8z"/></svg>
+          </a>
+          <a href="https://www.youtube.com/user/narendramodi" aria-label="YouTube" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M23.5 7.2a3 3 0 0 0-2.1-2.1C19.5 4.5 12 4.5 12 4.5s-7.5 0-9.4.6A3 3 0 0 0 .5 7.2 31.5 31.5 0 0 0 0 12a31.5 31.5 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.5 31.5 0 0 0 24 12a31.5 31.5 0 0 0-.5-4.8zM9.8 15.5v-7l6.3 3.5-6.3 3.5z"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/company/nagar-palika-nigam/about/" aria-label="LinkedIn" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M6.9 8.7H3.6V21h3.3V8.7zM5.2 3A1.9 1.9 0 1 0 5.2 6.8 1.9 1.9 0 0 0 5.2 3zM21 21h-3.3v-6c0-1.4 0-3.2-2-3.2s-2.3 1.5-2.3 3.1V21H10V8.7h3.2v1.7h.1a3.5 3.5 0 0 1 3.1-1.7c3.3 0 4 2.2 4 5V21z"/></svg>
+          </a>
+        </div>
       </div>
     </div>
     <div class="bottom">
