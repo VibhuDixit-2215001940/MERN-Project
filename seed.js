@@ -1,7 +1,8 @@
+require('dotenv').config();
 const mongoose = require('mongoose');
 const Event = require('./models/Event'); // Adjust the path as necessary
 
-mongoose.connect('mongodb+srv://vibhu:vibhu1234@swipe2clean.xsecvro.mongodb.net/database')
+mongoose.connect(process.env.MONGO_URL)
     .then(() => {
         console.log('MongoDB connected for seeding data.');
     })

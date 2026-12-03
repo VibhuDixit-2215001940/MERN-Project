@@ -5,7 +5,9 @@
   "main": "app.js",
   "scripts": {
     "test": "echo \"No test specified\" && exit 0",
-    "start": "nodemon app.js"
+    "start": "node app.js",
+    "dev": "nodemon app.js",
+    "seed": "node seed.js"
   },
   "keywords": [],
   "author": "",
