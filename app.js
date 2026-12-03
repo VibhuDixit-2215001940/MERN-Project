@@ -1,7 +1,5 @@
 const express = require('express');
-if (process.env.NODE_ENV !== 'production') {
-    require('dotenv').config();
-}
+require('dotenv').config();
 const app = express();
 const path = require('path');
 const ejsMate = require('ejs-mate');
@@ -26,6 +24,11 @@ const bodyParser = require('body-parser');
 const cors = require('cors');
 const MongoStore = require('connect-mongo');
 const helmet = require('helmet');
+
+const isVercel = Boolean(process.env.VERCEL);
+const mongoUrl = process.env.MONGO_URL;
+const sessionSecret = process.env.SESSION_SECRET || 'dev-session-secret';
+
 app.use(helmet({
     contentSecurityPolicy: {
         directives: {
@@ -57,7 +60,7 @@ app.use(helmet({
     },
 }));
 app.use(cors());
-app.set('trust proxy', 1); // Essential for Azure/Heroku/Render
+app.set('trust proxy', 1); // Essential for Azure/Heroku/Render/Vercel
 app.use(methodOverride('_method'));
 app.engine('ejs', ejsMate);
 app.set('view engine', 'ejs');
@@ -68,34 +71,43 @@ app.use(express.urlencoded({ extended: true }));
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
 
-mongoose.connect(process.env.MONGO_URL, {})
-    .then(() => {
-        console.log('Connected to MongoDB');
-        startEmailScheduler();
-    })
-    .catch(err => console.error('MongoDB connection error:', err));
+if (mongoUrl) {
+    mongoose.connect(mongoUrl)
+        .then(() => {
+            console.log('Connected to MongoDB');
+            if (!isVercel) {
+                startEmailScheduler();
+            }
+        })
+        .catch(err => console.error('MongoDB connection error:', err));
+} else {
+    console.error('MONGO_URL is not set');
+}
 
 app.use(express.urlencoded({ extended: false }));
-const sessionStore = MongoStore.create({
-    mongoUrl: process.env.MONGO_URL,
-    collectionName: 'sessions',
-    ttl: 14 * 24 * 60 * 60
-});
-console.log("Session store initialized with MongoDB");
 
-app.use(session({
-    secret: process.env.SESSION_SECRET,
+const sessionOptions = {
+    secret: sessionSecret,
     resave: false,
     saveUninitialized: false,
-    store: sessionStore,
     cookie: {
         httpOnly: true,
-        secure: process.env.RENDER === 'true',
+        secure: isVercel || process.env.RENDER === 'true',
         sameSite: 'lax',
         maxAge: 1000 * 60 * 60 * 24 * 7
     }
-}));
+};
 
+if (mongoUrl) {
+    sessionOptions.store = MongoStore.create({
+        mongoUrl,
+        collectionName: 'sessions',
+        ttl: 14 * 24 * 60 * 60
+    });
+    console.log('Session store initialized with MongoDB');
+}
+
+app.use(session(sessionOptions));
 
 app.use('/posts', postRoutes);
 app.use('/home', loginRoutes);
@@ -105,31 +117,36 @@ app.use(eventsRoutes);
 app.use('/events', eventsRoutes);
 app.use(walletRoutes);
 app.use('/wallet', walletRoutes);
-app.use(complainRoutes)
+app.use(complainRoutes);
 app.use('/compalin', complainRoutes);
-app.use(leaderboardRoutes)
-app.use('/leaderboard', leaderboardRoutes)
-app.use(businessRoutes)
-app.use(adminRoutes)
-app.use(feedbackRoutes)
-app.use(sanitizationRoutes)
-app.use(desposalRoutes)
-app.use(newsletterRoutes)
+app.use(leaderboardRoutes);
+app.use('/leaderboard', leaderboardRoutes);
+app.use(businessRoutes);
+app.use(adminRoutes);
+app.use(feedbackRoutes);
+app.use(sanitizationRoutes);
+app.use(desposalRoutes);
+app.use(newsletterRoutes);
 
 app.get('/', (req, res) => {
     res.render('home/index');
 });
 
-app.get('*', (req, res) => {
-    res.render('404/index');
-});
 app.get('/Err', (req, res) => {
     res.render('404/index');
 });
-// app.listen(8000, () => {
-//     console.log("Listening at port 8000!");
-// });
-const port = process.env.PORT || 8000;
-app.listen(port, '0.0.0.0', () => {
-    console.log(`Server running on port ${port}`);
+
+app.get('*', (req, res) => {
+    res.render('404/index');
 });
+
+// Vercel needs the Express app exported as a serverless handler.
+// Local/dev still listens on a port.
+module.exports = app;
+
+if (!isVercel && require.main === module) {
+    const port = process.env.PORT || 8000;
+    app.listen(port, '0.0.0.0', () => {
+        console.log(`Server running on port ${port}`);
+    });
+}
