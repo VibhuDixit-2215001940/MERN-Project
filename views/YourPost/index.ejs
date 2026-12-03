@@ -26,12 +26,12 @@
         <div class="container">
             <h2 class="logo">Community</h2>
             <div class="search-bar">
-                <i class="uil uil-search"></i>
+                <i class="fa-solid fa-magnifying-glass"></i>
                 <input type="search" id="sec" placeholder="search"> 
             </div>
             <li>
                 <a class="menu-item" id="notification" href="#">
-                    <i class="uil uil-envelope"><small class="notification-count">9+</small></i>
+                    <i class="fa-solid fa-envelope"><small class="notification-count">9+</small></i>
                     
                 </a>
             </li>
@@ -76,7 +76,7 @@
                     <img src="<%= userImage ? userImage : 'images/default.png' %>" alt="Profile Picture">
                 </div>
                 <div class="handel">
-                   <h4><%= userName ? userName : 'Guest' %><i class="uil-pen"></i></h4>
+                   <h4><%= userName ? userName : 'Guest' %> <i class="fa-solid fa-pen"></i></h4>
                     <p class="text-muted">bio...      </p>
                 </div>
             </a>
@@ -85,38 +85,38 @@
                 <ul>
                     <li>
                         <a class="menu-item active" href="/YourPost">
-                            <i class="uil uil-edit"></i>
+                            <i class="fa-solid fa-newspaper"></i>
                             <span><h3>Feed</h3></span>
                         </a>
                     </li>
                     <li>
                         <a class="menu-item" href="/Event">
-                            <i class="uil uil-home"></i>
+                            <i class="fa-solid fa-calendar-days"></i>
                             <span><h3>Events</h3></span>
                         </a>
                     </li>
                     <li>
                         <a class="menu-item" href="/Wallet">
-                            <i class="uil uil-globe"></i>
+                            <i class="fa-solid fa-wallet"></i>
                             <span><h3>Wallet</h3></span>
                         </a>
                     </li>
                     <li>
                         <a class="menu-item" href="/Complain">
-                            <i class="uil uil-user-location"></i>
+                            <i class="fa-solid fa-triangle-exclamation"></i>
                             <span><h3>Complain</h3></span>
                         </a>
                     </li>
                    
                     <li>
                         <a class="menu-item" href="/leaderboard">
-                            <i class="uil uil-calendar-alt"></i>
+                            <i class="fa-solid fa-trophy"></i>
                             <span><h3>Leaderboard</h3></span>
                         </a>
                     </li>
                     <li>
                         <a class="menu-item" href="/Certificate">
-                            <i class="uil uil-book-reader"></i>
+                            <i class="fa-solid fa-certificate"></i>
                             <span><h3>Certificate</h3></span>
                         </a>
                     </li>
@@ -125,7 +125,7 @@
                     
                     <li>
                         <a class="menu-item" href="/logout">
-                            <i class="uil uil-setting"></i>
+                            <i class="fa-solid fa-right-from-bracket"></i>
                             <span><h3>Logout</h3></span>
                         </a>
                     </li>
@@ -146,12 +146,12 @@
                             </div>
                             <div class="ingo">
                                 <a href="/Profile" class="profile"><h3><%= userName  %></h3></a>
-                                <small>15 Min ago : </small><a class="edit" href="#"><i class="uil uil-location-pin-alt"> Beach Opp, BSA College Rd, Manoharpura</i></a>
+                                <small>15 Min ago : </small><a class="edit" href="#"><i class="fa-solid fa-location-dot"></i> Beach Opp, BSA College Rd, Manoharpura</a>
                             </div>
                         </div>
                         
                         <span class="edit" >
-                            <i class="uil uil-ellipsis-v " ></i>
+                            <i class="fa-solid fa-ellipsis-vertical"></i>
                         </span>
                     </div>
                     <div class="photo">
@@ -160,21 +160,21 @@
                     <div class="action-buttons">
                         <div class="interaction-buttons">
                             <span onclick="toggleLike(this)">
-                                <i class="uil uil-heart"></i>
+                                <i class="fa-regular fa-heart"></i>
                                 <small>2.5k</small>
                             </span>
                             <span onclick="showComments(this)">
-                                <i class="uil uil-comment"></i>
+                                <i class="fa-regular fa-comment"></i>
                                 <small>350</small>
                             </span>
                             <span onclick="sharePost(this)">
-                                <i class="uil uil-share-alt"></i>
+                                <i class="fa-solid fa-share-nodes"></i>
                                 <small>100</small>
                             </span>
                         </div>
                         <div class="bookmark">
                             <span onclick="toggleBookmark(this)">
-                                <i class="uil uil-bookmark"></i>
+                                <i class="fa-regular fa-bookmark"></i>
                             </span>
                         </div>
                     </div>
@@ -206,12 +206,12 @@
                             </div>
                             <div class="ingo">
                                 <h3><%= userName  %></h3>
-                                <small>15 Min ago : </small><a class="edit" href="#"><i class="uil uil-location-pin-alt"> Beach Opp, BSA College Rd, Manoharpura</i></a>
+                                <small>15 Min ago : </small><a class="edit" href="#"><i class="fa-solid fa-location-dot"></i> Beach Opp, BSA College Rd, Manoharpura</a>
                             </div>
                         </div>
                         
                         <span class="edit" >
-                            <i class="uil uil-ellipsis-v " ></i>
+                            <i class="fa-solid fa-ellipsis-vertical"></i>
                         </span>
                     </div>
                     <div class="photo">
@@ -220,21 +220,21 @@
                     <div class="action-buttons">
                         <div class="interaction-buttons">
                             <span>
-                                <i class="uil uil-heart"></i>
+                                <i class="fa-regular fa-heart"></i>
                                 <small>2.5k</small>
                             </span>
                             <span>
-                                <i class="uil uil-comment"></i>
+                                <i class="fa-regular fa-comment"></i>
                                 <small>350</small>
                             </span>
                             <span>
-                                <i class="uil uil-share-alt"></i>
+                                <i class="fa-solid fa-share-nodes"></i>
                                 <small>100</small>
                             </span>
                         </div>
                         <div class="bookmark">
                             <span>
-                                <i class="uil uil-bookmark"></i>
+                                <i class="fa-regular fa-bookmark"></i>
                             </span>
                         </div>
                     </div>
@@ -270,9 +270,11 @@
     <script>
         console.log("java on");
         var map = L.map('map').setView([27.493585888098625, 77.67188101129034], 16);
-        // Add OpenStreetMap tile 
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            attribution: 'Map data &copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a> contributors',
+        // Carto tiles (OSM volunteer tiles block many cloud/app clients with 403)
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>',
+            subdomains: 'abcd',
+            maxZoom: 20
         }).addTo(map);
         var marker1 = L.marker([27.493585888098625, 77.67188101129034]).addTo(map);
         marker1.bindTooltip("🌳🌳🌳").openPopup();

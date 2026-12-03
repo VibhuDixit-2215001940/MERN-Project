@@ -67,9 +67,12 @@ app.use(helmet({
                 "'self'",
                 "https://*.fontawesome.com",
                 "https://*.tile.openstreetmap.org",
+                "https://*.basemaps.cartocdn.com",
                 "https://unpkg.com",
-                "https://unicons.iconscout.com"
+                "https://unicons.iconscout.com",
+                "https://cdnjs.cloudflare.com"
             ],
+            workerSrc: ["'self'", "blob:"],
         },
     },
 }));
