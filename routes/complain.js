@@ -6,9 +6,12 @@ const multer = require('multer');
 const path = require('path');
 router.get('/Complain', async function(req, res) {
     try {
+        if (!req.session.userId) {
+            return res.redirect('/login');
+        }
         const userinfo = await User.findById(req.session.userId);
         if (!userinfo) {
-            return res.status(404).send('User not found');
+            return res.redirect('/login');
         }
         const totalComplaints = userinfo.complaintsCount; 
         const points = totalComplaints * 10; 

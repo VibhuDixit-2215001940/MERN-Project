@@ -4,9 +4,12 @@ const User = require('../models/User');
 
 router.get('/Wallet', async function(req, res) {
     try {
+        if (!req.session.userId) {
+            return res.redirect('/login');
+        }
         const userinfo = await User.findById(req.session.userId);
         if (!userinfo) {
-            return res.status(404).send('User not found');
+            return res.redirect('/login');
         }
         const totalComplaints = userinfo.complaintsCount; // Get the total number of complaints
         const points = totalComplaints * 10; // Points: 10 points per complaint

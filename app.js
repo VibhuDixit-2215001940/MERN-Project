@@ -4,7 +4,6 @@ const app = express();
 const path = require('path');
 const ejsMate = require('ejs-mate');
 const methodOverride = require('method-override');
-const mongoose = require('mongoose');
 const session = require('express-session');
 const loginRoutes = require('./routes/login');
 const YourPostRoutes = require('./routes/yourpost');
@@ -20,6 +19,7 @@ const sanitizationRoutes = require('./routes/sanitization');
 const desposalRoutes = require('./routes/desposal');
 const newsletterRoutes = require('./routes/newsletter');
 const { startEmailScheduler } = require('./utils/emailScheduler');
+const { connectToDatabase } = require('./utils/db');
 const bodyParser = require('body-parser');
 const cors = require('cors');
 const MongoStore = require('connect-mongo');
@@ -37,30 +37,44 @@ app.use(helmet({
                 "'self'",
                 "'unsafe-inline'",
                 "https://*.fontawesome.com",
-                "https://cdn.jsdelivr.net"
+                "https://cdn.jsdelivr.net",
+                "https://unpkg.com",
+                "https://cdnjs.cloudflare.com"
             ],
             styleSrc: [
                 "'self'",
                 "'unsafe-inline'",
                 "https://fonts.googleapis.com",
                 "https://cdn.jsdelivr.net",
-                "https://*.fontawesome.com"
+                "https://*.fontawesome.com",
+                "https://unicons.iconscout.com",
+                "https://unpkg.com",
+                "https://cdnjs.cloudflare.com",
+                "https://stackpath.bootstrapcdn.com"
             ],
             fontSrc: [
                 "'self'",
+                "data:",
                 "https://fonts.gstatic.com",
-                "https://*.fontawesome.com"
+                "https://*.fontawesome.com",
+                "https://unicons.iconscout.com",
+                "https://cdnjs.cloudflare.com",
+                "https://unpkg.com",
+                "https://stackpath.bootstrapcdn.com"
             ],
-            imgSrc: ["'self'", "data:", "https:"],
+            imgSrc: ["'self'", "data:", "https:", "blob:"],
             connectSrc: [
                 "'self'",
-                "https://*.fontawesome.com"
+                "https://*.fontawesome.com",
+                "https://*.tile.openstreetmap.org",
+                "https://unpkg.com",
+                "https://unicons.iconscout.com"
             ],
         },
     },
 }));
 app.use(cors());
-app.set('trust proxy', 1); // Essential for Azure/Heroku/Render/Vercel
+app.set('trust proxy', 1);
 app.use(methodOverride('_method'));
 app.engine('ejs', ejsMate);
 app.set('view engine', 'ejs');
@@ -71,17 +85,26 @@ app.use(express.urlencoded({ extended: true }));
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
 
-if (mongoUrl) {
-    mongoose.connect(mongoUrl)
-        .then(() => {
-            console.log('Connected to MongoDB');
-            if (!isVercel) {
-                startEmailScheduler();
-            }
-        })
-        .catch(err => console.error('MongoDB connection error:', err));
-} else {
-    console.error('MONGO_URL is not set');
+app.use(async (req, res, next) => {
+    if (!mongoUrl) {
+        return next();
+    }
+    try {
+        await connectToDatabase(mongoUrl);
+        next();
+    } catch (err) {
+        console.error('MongoDB connection error:', err);
+        if (req.path === '/' || req.path.startsWith('/css') || req.path.startsWith('/images')) {
+            return next();
+        }
+        return res.status(503).render('404/index');
+    }
+});
+
+if (mongoUrl && !isVercel) {
+    connectToDatabase(mongoUrl)
+        .then(() => startEmailScheduler())
+        .catch((err) => console.error('MongoDB connection error:', err));
 }
 
 app.use(express.urlencoded({ extended: false }));
@@ -140,8 +163,6 @@ app.get('*', (req, res) => {
     res.render('404/index');
 });
 
-// Vercel needs the Express app exported as a serverless handler.
-// Local/dev still listens on a port.
 module.exports = app;
 
 if (!isVercel && require.main === module) {
