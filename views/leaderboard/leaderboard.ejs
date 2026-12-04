@@ -1,63 +1,44 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <%- include('../partials/s2c-head', { title: 'Leaderboard | Swipe2Clean' }) %>
+  <%- include('../partials/community-head', { title: 'Leaderboard | Swipe2Clean' }) %>
 </head>
-<body class="s2c-page">
-  <%- include('../partials/community-nav', { user }) %>
-  <div class="s2c-layout">
-    <%- include('../partials/community-sidebar', { user, activeNav: 'leaderboard' }) %>
-    <main class="s2c-main">
-      <h1 class="s2c-page-title">Leaderboard</h1>
-      <p class="s2c-page-sub">Top contributors ranked by complaints filed and impact.</p>
-
-      <div class="s2c-grid-3" style="margin-bottom:1.25rem">
-        <section class="s2c-card s2c-stat">
-          <h3>Your complaints</h3>
-          <div class="value"><%= Number(totalComplaints || 0) %></div>
-        </section>
-        <section class="s2c-card s2c-stat">
-          <h3>Your points</h3>
-          <div class="value"><%= Number(points || 0) %></div>
-        </section>
-        <section class="s2c-card s2c-stat">
-          <h3>E-Rupees</h3>
-          <div class="value">₹<%= Number(eRupees || 0) %></div>
-        </section>
-      </div>
-
-      <section class="s2c-card">
-        <table class="s2c-table">
-          <thead>
-            <tr>
-              <th>Rank</th>
-              <th>Member</th>
-              <th>Complaints</th>
-              <th>Points</th>
-            </tr>
-          </thead>
-          <tbody>
-            <% if (!users || !users.length) { %>
-              <tr><td colspan="4" class="s2c-muted">No users yet.</td></tr>
-            <% } else { %>
-              <% users.forEach((u, i) => { %>
-                <tr>
-                  <td>
-                    <div class="s2c-rank">
-                      <span class="badge"><%= i + 1 %></span>
-                    </div>
-                  </td>
-                  <td><%= u.fname || u.username %></td>
-                  <td><%= Number(u.complaintsCount || 0) %></td>
-                  <td><%= Number(u.pointsEarned || (u.complaintsCount || 0) * 10) %></td>
-                </tr>
-              <% }) %>
-            <% } %>
-          </tbody>
-        </table>
-      </section>
-    </main>
-  </div>
+<body>
+  <%- include('../partials/community-nav') %>
   <%- include('../partials/feedback-widget') %>
+  <main class="s2c-home-fg">
+    <div class="container dash-two-col">
+      <%- include('../partials/community-sidebar', { activeNav: 'leaderboard' }) %>
+      <div class="middle">
+        <div class="dash-middle">
+          <h1>Leaderboard</h1>
+          <p class="lead">Top contributors keeping the community clean.</p>
+          <table class="dash-table">
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Member</th>
+                <th>Points</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% const rows = typeof users !== 'undefined' && users && users.length ? users : []; %>
+              <% if (!rows.length) { %>
+                <tr><td colspan="3" class="dash-empty">No rankings yet.</td></tr>
+              <% } else { %>
+                <% rows.forEach((row, i) => { %>
+                  <tr>
+                    <td>#<%= i + 1 %></td>
+                    <td><%= row.fname || row.username || 'Member' %></td>
+                    <td><%= Number(row.complaintsCount || 0) * 10 %></td>
+                  </tr>
+                <% }) %>
+              <% } %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
 </body>
 </html>

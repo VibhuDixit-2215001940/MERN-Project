@@ -1,36 +1,35 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <%- include('../partials/s2c-head', { title: 'Complain | Swipe2Clean' }) %>
+  <%- include('../partials/community-head', { title: 'Complain | Swipe2Clean' }) %>
 </head>
-<body class="s2c-page">
-  <%- include('../partials/community-nav', { user }) %>
-  <div class="s2c-layout">
-    <%- include('../partials/community-sidebar', { user, activeNav: 'complain' }) %>
-    <main class="s2c-main">
-      <h1 class="s2c-page-title">File a complaint</h1>
-      <p class="s2c-page-sub">Report waste issues to your local Nagar Nigam network.</p>
-
-      <div class="s2c-grid-3" style="margin-bottom:1.25rem">
-        <section class="s2c-card s2c-stat">
-          <h3>User</h3>
-          <div class="value" style="font-size:1.2rem"><%= user.username %></div>
-          <a class="s2c-btn s2c-btn-ghost" href="/Profile/edit">Edit profile</a>
-        </section>
-        <section class="s2c-card s2c-stat">
-          <h3>Email</h3>
-          <div class="value" style="font-size:1.05rem"><%= user.email %></div>
-        </section>
-        <section class="s2c-card s2c-stat">
-          <h3>Total complaints</h3>
-          <div class="value"><%= Number(user.complaintsCount || 0) %></div>
-          <a class="s2c-btn s2c-btn-ghost" href="/Wallet">View wallet</a>
-        </section>
-      </div>
-
-      <section class="s2c-card">
-        <form class="s2c-form" method="POST" enctype="multipart/form-data" action="/YourPost" style="max-width:none">
-          <div class="s2c-field">
+<body>
+  <%- include('../partials/community-nav') %>
+  <%- include('../partials/feedback-widget') %>
+  <main class="s2c-home-fg">
+    <div class="container dash-two-col">
+      <%- include('../partials/community-sidebar', { activeNav: 'complain' }) %>
+      <div class="middle">
+        <div class="dash-middle">
+          <h1>File a complaint</h1>
+          <p class="lead">Report waste issues to your local Nagar Nigam network.</p>
+          <div class="dash-grid-3" style="margin-bottom:1rem">
+            <section class="dash-stat">
+              <h3>User</h3>
+              <div class="value" style="font-size:1.15rem"><%= user.username %></div>
+              <a class="btn btn-primary" href="/Profile/edit">Edit profile</a>
+            </section>
+            <section class="dash-stat">
+              <h3>Email</h3>
+              <div class="value" style="font-size:1rem"><%= user.email %></div>
+            </section>
+            <section class="dash-stat">
+              <h3>Total complaints</h3>
+              <div class="value"><%= Number(user.complaintsCount || 0) %></div>
+              <a class="btn btn-primary" href="/Wallet">View wallet</a>
+            </section>
+          </div>
+          <form class="dash-form" method="POST" enctype="multipart/form-data" action="/YourPost">
             <label for="wastetype">Waste type</label>
             <select id="wastetype" name="wastetype" required>
               <option value="">Select the issue</option>
@@ -39,34 +38,27 @@
               <option value="Garbage">Garbage</option>
               <option value="Other">Other</option>
             </select>
-          </div>
-          <div class="s2c-field">
             <label for="comment">Additional details</label>
             <textarea id="comment" name="comment" rows="4" maxlength="200" placeholder="Short summary of the issue"></textarea>
-          </div>
-          <div class="s2c-grid-2">
-            <div class="s2c-field">
-              <label for="phoneno">Phone</label>
-              <input id="phoneno" type="tel" name="phoneno" placeholder="Phone number">
+            <div class="dash-grid-2">
+              <div>
+                <label for="phoneno">Phone</label>
+                <input id="phoneno" type="tel" name="phoneno" placeholder="Phone number">
+              </div>
+              <div>
+                <label for="email">Email</label>
+                <input id="email" type="email" name="email" value="<%= user.email || '' %>" placeholder="Email">
+              </div>
             </div>
-            <div class="s2c-field">
-              <label for="email">Email</label>
-              <input id="email" type="email" name="email" value="<%= user.email || '' %>" placeholder="Email">
-            </div>
-          </div>
-          <div class="s2c-field">
             <label for="address">Address</label>
             <input id="address" type="text" name="address" placeholder="Location of the issue">
-          </div>
-          <div class="s2c-field">
             <label for="garbage">Photo (optional)</label>
             <input id="garbage" type="file" name="garbage" accept="image/*">
-          </div>
-          <button type="submit" class="s2c-btn s2c-btn-primary">Submit complaint</button>
-        </form>
-      </section>
-    </main>
-  </div>
-  <%- include('../partials/feedback-widget') %>
+            <button type="submit" class="btn btn-primary">Submit complaint</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
 </body>
 </html>

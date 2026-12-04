@@ -1,48 +1,50 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <%- include('../partials/s2c-head', { title: 'Wallet | Swipe2Clean' }) %>
+  <%- include('../partials/community-head', { title: 'Wallet | Swipe2Clean' }) %>
 </head>
-<body class="s2c-page">
-  <%- include('../partials/community-nav', { user }) %>
-  <div class="s2c-layout">
-    <%- include('../partials/community-sidebar', { user, activeNav: 'wallet' }) %>
-    <main class="s2c-main">
-      <h1 class="s2c-page-title">Wallet</h1>
-      <p class="s2c-page-sub">Track points and e-rupees earned from cleanliness actions.</p>
-
-      <div class="s2c-grid-2">
-        <section class="s2c-card s2c-stat">
-          <h3>Points</h3>
-          <div class="value"><%= Number(points || 0).toFixed(0) %> pts</div>
-          <div class="row"><span>Complaints</span><strong><%= Number(totalComplaints || 0) %></strong></div>
-          <div class="row"><span>Feed</span><strong>0</strong></div>
-          <div class="row"><span>Business</span><strong>0</strong></div>
-        </section>
-        <section class="s2c-card s2c-stat">
-          <h3>E-Rupee</h3>
-          <div class="value">₹<%= Number(eRupees || 0).toFixed(0) %></div>
-          <div class="row"><span>From complaints</span><strong>₹<%= Number(totalComplaints || 0) * 100 %></strong></div>
-          <div class="row"><span>Redeemable</span><strong>Yes</strong></div>
-          <div class="row"><span>Status</span><strong>Active</strong></div>
-        </section>
-      </div>
-
-      <h2 class="s2c-page-title" style="font-size:1.25rem;margin-top:1.5rem">Redeem coupons</h2>
-      <p class="s2c-page-sub">Sample partner offers for community members.</p>
-      <div class="s2c-grid-3">
-        <% ['sell1.png','sell2.png','sell3.png','sell4.jpg','sell7.png','sell6.png'].forEach((img, i) => { %>
-          <article class="s2c-voucher">
-            <img src="/images/<%= img %>" alt="Coupon offer">
-            <div class="meta">
-              <p>Partner offer <%= i + 1 %></p>
-              <h3>₹<%= 100 + i * 50 %> off</h3>
-            </div>
-          </article>
-        <% }) %>
-      </div>
-    </main>
-  </div>
+<body>
+  <%- include('../partials/community-nav') %>
   <%- include('../partials/feedback-widget') %>
+  <main class="s2c-home-fg">
+    <div class="container dash-two-col">
+      <%- include('../partials/community-sidebar', { activeNav: 'wallet' }) %>
+      <div class="middle">
+        <div class="dash-middle">
+          <h1>Wallet</h1>
+          <p class="lead">Track points and e-rupees earned from cleanliness actions.</p>
+          <div class="dash-grid-2">
+            <section class="dash-stat">
+              <h3>Points</h3>
+              <div class="value"><%= Number(points || 0).toFixed(0) %> pts</div>
+              <div class="row"><span>Complaints</span><strong><%= Number(totalComplaints || 0) %></strong></div>
+              <div class="row"><span>Feed</span><strong>0</strong></div>
+              <div class="row"><span>Business</span><strong>0</strong></div>
+            </section>
+            <section class="dash-stat">
+              <h3>E-Rupee</h3>
+              <div class="value">₹<%= Number(eRupees || 0).toFixed(0) %></div>
+              <div class="row"><span>From complaints</span><strong>₹<%= Number(totalComplaints || 0) * 100 %></strong></div>
+              <div class="row"><span>Redeemable</span><strong>Yes</strong></div>
+              <div class="row"><span>Status</span><strong>Active</strong></div>
+            </section>
+          </div>
+        </div>
+        <div class="dash-middle">
+          <h2>Redeem coupons</h2>
+          <p class="lead">Sample partner offers for community members.</p>
+          <div class="dash-grid-3">
+            <% ['sell1.png','sell2.png','sell3.png','sell4.jpg','sell7.png','sell6.png'].forEach((img, i) => { %>
+              <article class="dash-voucher">
+                <img src="/images/<%= img %>" alt="Coupon offer">
+                <p>Partner offer <%= i + 1 %></p>
+                <h3>₹<%= 100 + i * 50 %> off</h3>
+              </article>
+            <% }) %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
 </body>
 </html>

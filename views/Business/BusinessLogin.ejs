@@ -1,79 +1,79 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <%- include('../partials/s2c-head', { title: 'Business Login | Swipe2Clean' }) %>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Business Login | Swipe2Clean</title>
+  <link rel="icon" type="image/x-icon" href="/images/logo.jpg">
+  <link rel="stylesheet" href="/css/home-bg.css">
+  <link rel="stylesheet" href="/css/s2c-system.css">
 </head>
-<body>
-  <div class="s2c-auth">
-    <div class="s2c-auth-card">
-      <aside class="s2c-auth-panel">
-        <h1>Business portal</h1>
-        <p>Manage purchases, sales, and recycling partnerships with Swipe2Clean.</p>
-      </aside>
-      <div class="s2c-auth-forms">
-        <% if (typeof error !== 'undefined' && error) { %>
-          <div class="s2c-error"><%= error %></div>
-        <% } %>
-        <div class="s2c-tabs">
-          <button type="button" class="active" id="biz-tab-login">Login</button>
-          <button type="button" id="biz-tab-signup">Sign up</button>
-        </div>
-
-        <form id="loginForm" class="s2c-form" action="/loginn" method="POST">
-          <h2>Business login</h2>
-          <div class="s2c-field">
-            <label for="userName">Username</label>
-            <input type="text" name="userName" id="userName" placeholder="recycleco" required>
-          </div>
-          <div class="s2c-field">
-            <label for="pwd">Password</label>
-            <input type="password" name="password" id="pwd" placeholder="Password" required>
-          </div>
-          <button type="submit" class="s2c-btn s2c-btn-primary">Login</button>
-          <p class="s2c-muted" style="margin-top:0.85rem"><a href="/">Back to home</a></p>
-        </form>
-
-        <form id="signupForm" class="s2c-form" action="/signupp" method="POST" style="display:none">
-          <h2>Create business account</h2>
-          <div class="s2c-field">
-            <label for="newUserName">Username</label>
-            <input type="text" name="newUserName" id="newUserName" required>
-          </div>
-          <div class="s2c-field">
-            <label for="newPwd">Password</label>
-            <input type="password" name="newPassword" id="newPwd"
-              pattern="^(?=.*[a-z])(?=.*\d)(?=.*[^a-zA-Z0-9\s]).+$"
-              title="Must include lowercase, number, and special character."
-              required>
-          </div>
-          <div class="s2c-field">
-            <label for="confirmPwd">Confirm password</label>
-            <input type="password" name="confirmPassword" id="confirmPwd"
-              pattern="^(?=.*[a-z])(?=.*\d)(?=.*[^a-zA-Z0-9\s]).+$"
-              required>
-          </div>
-          <button type="submit" class="s2c-btn s2c-btn-primary">Sign up</button>
-        </form>
+<body class="s2c-app">
+  <%- include('../partials/home-background') %>
+  <%- include('../partials/site-nav', { activeNav: 'business' }) %>
+  <main class="s2c-auth-stage s2c-home-fg">
+    <section class="s2c-card s2c-auth-card">
+      <% if (typeof error !== 'undefined' && error) { %>
+        <div class="s2c-error"><%= error %></div>
+      <% } %>
+      <div class="s2c-tabs">
+        <button type="button" class="active" id="tab-login">Login</button>
+        <button type="button" id="tab-signup">Register</button>
       </div>
-    </div>
-  </div>
+      <form id="login-form" method="post" action="/loginn">
+        <h1 class="s2c-card-title">Business login</h1>
+        <p class="s2c-card-sub">Partner portal for recyclable materials.</p>
+        <div class="s2c-field">
+          <label for="userName">Username</label>
+          <input id="userName" type="text" name="userName" placeholder="Username" required>
+        </div>
+        <div class="s2c-field">
+          <label for="password">Password</label>
+          <input id="password" type="password" name="password" placeholder="Password" required>
+        </div>
+        <button type="submit" class="s2c-btn s2c-btn-primary s2c-btn-block">Login</button>
+        <p style="margin-top:1rem"><a class="s2c-link" href="/">← Back to home</a></p>
+      </form>
+      <form id="signup-form" method="post" action="/signupp" style="display:none">
+        <h1 class="s2c-card-title">Register business</h1>
+        <p class="s2c-card-sub">Create a verified partner account.</p>
+        <div class="s2c-field">
+          <label for="newUserName">Username</label>
+          <input id="newUserName" type="text" name="newUserName" placeholder="Username" required>
+        </div>
+        <div class="s2c-field">
+          <label for="newPassword">Password</label>
+          <input id="newPassword" type="password" name="newPassword"
+            pattern="^(?=.*[a-z])(?=.*\d)(?=.*[^a-zA-Z0-9\s]).+$" placeholder="Password" required>
+        </div>
+        <div class="s2c-field">
+          <label for="confirmPassword">Confirm password</label>
+          <input id="confirmPassword" type="password" name="confirmPassword" placeholder="Confirm password" required>
+        </div>
+        <button type="submit" class="s2c-btn s2c-btn-primary s2c-btn-block">Create account</button>
+        <p style="margin-top:1rem"><a class="s2c-link" href="/">← Back to home</a></p>
+      </form>
+    </section>
+  </main>
   <script>
-    const bizLogin = document.getElementById('biz-tab-login');
-    const bizSignup = document.getElementById('biz-tab-signup');
-    const loginForm = document.getElementById('loginForm');
-    const signupForm = document.getElementById('signupForm');
-    bizLogin.addEventListener('click', () => {
-      bizLogin.classList.add('active');
-      bizSignup.classList.remove('active');
-      loginForm.style.display = 'grid';
-      signupForm.style.display = 'none';
-    });
-    bizSignup.addEventListener('click', () => {
-      bizSignup.classList.add('active');
-      bizLogin.classList.remove('active');
-      signupForm.style.display = 'grid';
-      loginForm.style.display = 'none';
-    });
+    (function () {
+      var tabLogin = document.getElementById('tab-login');
+      var tabSignup = document.getElementById('tab-signup');
+      var loginForm = document.getElementById('login-form');
+      var signupForm = document.getElementById('signup-form');
+      tabLogin.addEventListener('click', function () {
+        tabLogin.classList.add('active');
+        tabSignup.classList.remove('active');
+        loginForm.style.display = 'block';
+        signupForm.style.display = 'none';
+      });
+      tabSignup.addEventListener('click', function () {
+        tabSignup.classList.add('active');
+        tabLogin.classList.remove('active');
+        signupForm.style.display = 'block';
+        loginForm.style.display = 'none';
+      });
+    })();
   </script>
 </body>
 </html>

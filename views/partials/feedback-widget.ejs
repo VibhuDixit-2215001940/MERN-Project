@@ -1,48 +1,39 @@
-<button type="button" id="popup" class="s2c-feedback-btn">Feedback</button>
-<div id="feedback-main" aria-hidden="true">
+<button type="button" id="popup" class="feedback-button" name="Feedback">Feedback</button>
+<div id="feedback-main">
   <div id="feedback-div">
-    <form action="/submit-feedback" method="post" class="s2c-form" id="feedback-form1">
-      <div class="s2c-field">
-        <label for="feedback-name">Name</label>
-        <input id="feedback-name" name="userr" type="text" required placeholder="Your name">
+    <form action="/submit-feedback" method="post" class="form" id="feedback-form1">
+      <p class="name">
+        <input name="userr" type="text" class="feedback-input" required placeholder="Name" id="feedback-name">
+      </p>
+      <p class="email">
+        <input name="uemail" type="email" class="feedback-input" id="feedback-email" placeholder="Email" required>
+      </p>
+      <p class="text">
+        <textarea name="ucomment" class="feedback-input" id="feedback-comment" required placeholder="Share your feedback"></textarea>
+      </p>
+      <div class="feedback-submit">
+        <input type="submit" value="SEND" id="feedback-button-blue">
       </div>
-      <div class="s2c-field">
-        <label for="feedback-email">Email</label>
-        <input id="feedback-email" name="uemail" type="email" required placeholder="you@example.com">
-      </div>
-      <div class="s2c-field">
-        <label for="feedback-comment">Comment</label>
-        <textarea id="feedback-comment" name="ucomment" rows="4" required placeholder="Share your feedback"></textarea>
-      </div>
-      <button type="submit" class="s2c-btn s2c-btn-primary">Send feedback</button>
     </form>
   </div>
 </div>
 <script>
   (function () {
     var btn = document.getElementById('popup');
-    var overlay = document.getElementById('feedback-main');
+    var panel = document.getElementById('feedback-main');
     var form = document.getElementById('feedback-form1');
-
-    function openFeedback() {
-      overlay.classList.add('open');
-      overlay.setAttribute('aria-hidden', 'false');
-    }
-    function closeFeedback() {
-      overlay.classList.remove('open');
-      overlay.setAttribute('aria-hidden', 'true');
-    }
-
-    if (btn) btn.addEventListener('click', openFeedback);
-    if (overlay) {
-      overlay.addEventListener('click', function (e) {
-        if (e.target === overlay) closeFeedback();
-      });
-    }
+    function openFeedback() { if (panel) panel.style.display = 'block'; }
+    function closeFeedback() { if (panel) panel.style.display = 'none'; }
+    if (btn) btn.addEventListener('click', function () {
+      if (panel && panel.style.display === 'block') closeFeedback();
+      else openFeedback();
+    });
+    if (panel) panel.addEventListener('click', function (e) {
+      if (e.target === panel) closeFeedback();
+    });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') closeFeedback();
     });
-
     if (form) {
       form.addEventListener('submit', async function (e) {
         e.preventDefault();

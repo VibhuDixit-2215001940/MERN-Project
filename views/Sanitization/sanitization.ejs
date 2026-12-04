@@ -1,50 +1,38 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <%- include('../partials/s2c-head', { title: 'Sanitization | Swipe2Clean' }) %>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sanitization | Swipe2Clean</title>
+  <link rel="icon" type="image/x-icon" href="/images/logo.jpg">
+  <link rel="stylesheet" href="/css/home-bg.css">
+  <link rel="stylesheet" href="/css/s2c-system.css">
 </head>
-<body class="s2c-page">
-  <nav class="s2c-shell-nav">
-    <a href="/YourPost" class="logo">Swipe2Clean</a>
-    <div class="s2c-shell-actions">
-      <a class="s2c-btn s2c-btn-ghost" href="/YourPost">Community</a>
-      <a class="s2c-btn s2c-btn-primary" href="/">Home</a>
+<body class="s2c-app">
+  <%- include('../partials/home-background') %>
+  <%- include('../partials/site-nav') %>
+  <div class="s2c-page-shell s2c-home-fg">
+    <div class="s2c-page-hero">
+      <h1>Sanitization & education</h1>
+      <p>Practical guides for composting, segregation, and household hygiene.</p>
     </div>
-  </nav>
-
-  <div class="s2c-util-hero">
-    <h1>Sanitization & education</h1>
-    <p class="s2c-page-sub">Practical guides for composting, segregation, and household hygiene.</p>
-  </div>
-
-  <div class="s2c-util-wrap">
-    <div class="s2c-grid-3">
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem">
       <article class="s2c-card">
-        <h3>Composting basics</h3>
-        <p class="s2c-muted">Learn how wet waste becomes useful soil for balconies and gardens.</p>
-        <a class="s2c-btn s2c-btn-primary" style="margin-top:1rem" href="https://online.flippingbook.com/view/623765628/" target="_blank" rel="noopener">Open guide</a>
+        <h2 class="s2c-card-title" style="font-size:1.15rem">Composting basics</h2>
+        <p class="s2c-card-sub">Learn how wet waste becomes useful soil for balconies and gardens.</p>
+        <a class="s2c-btn s2c-btn-primary" href="https://online.flippingbook.com/view/623765628/" target="_blank" rel="noopener">Open guide</a>
       </article>
       <article class="s2c-card">
-        <h3>Segregation habits</h3>
-        <p class="s2c-muted">Simple sorting practices for plastic, organic, and e-waste at home.</p>
-        <a class="s2c-btn s2c-btn-primary" style="margin-top:1rem" href="https://online.flippingbook.com/view/622930764/" target="_blank" rel="noopener">Open guide</a>
+        <h2 class="s2c-card-title" style="font-size:1.15rem">Segregation habits</h2>
+        <p class="s2c-card-sub">Simple sorting practices for plastic, organic, and e-waste at home.</p>
+        <a class="s2c-btn s2c-btn-primary" href="https://online.flippingbook.com/view/622930764/" target="_blank" rel="noopener">Open guide</a>
       </article>
       <article class="s2c-card">
-        <h3>Family activity pack</h3>
-        <p class="s2c-muted">Printable worksheets for households teaching waste awareness together.</p>
-        <a class="s2c-btn s2c-btn-primary" style="margin-top:1rem" href="https://online.flippingbook.com/view/622897964/" target="_blank" rel="noopener">Open guide</a>
+        <h2 class="s2c-card-title" style="font-size:1.15rem">Family activity pack</h2>
+        <p class="s2c-card-sub">Printable worksheets for households teaching waste awareness together.</p>
+        <a class="s2c-btn s2c-btn-primary" href="https://online.flippingbook.com/view/622897964/" target="_blank" rel="noopener">Open guide</a>
       </article>
     </div>
-
-    <section class="s2c-card" style="margin-top:1.25rem">
-      <h2 style="margin-top:0">Disinfect checklist</h2>
-      <ul style="margin:0;padding-left:1.1rem;color:var(--s2c-muted);line-height:1.8">
-        <li>Keep wet and dry bins clearly labelled</li>
-        <li>Wash reusable bags and containers regularly</li>
-        <li>Sanitize high-touch surfaces after waste handling</li>
-        <li>Report overflowing community bins via Complain</li>
-      </ul>
-    </section>
   </div>
 </body>
 </html>

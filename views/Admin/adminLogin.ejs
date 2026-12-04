@@ -1,28 +1,36 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <%- include('../partials/s2c-head', { title: 'Admin Login | Swipe2Clean' }) %>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login | Swipe2Clean</title>
+  <link rel="icon" type="image/x-icon" href="/images/logo.jpg">
+  <link rel="stylesheet" href="/css/home-bg.css">
+  <link rel="stylesheet" href="/css/s2c-system.css">
 </head>
-<body>
-  <div class="s2c-auth">
-    <div class="s2c-auth-card" style="grid-template-columns:1fr;max-width:440px">
-      <div class="s2c-auth-forms">
-        <h2>Admin login</h2>
-        <p class="s2c-muted" style="margin-top:-0.5rem;margin-bottom:1rem">Secure access for Swipe2Clean operators.</p>
-        <form class="s2c-form" action="/AdminLogin" method="POST">
-          <div class="s2c-field">
-            <label for="Username">Username</label>
-            <input type="text" name="Username" id="Username" placeholder="admin" required>
-          </div>
-          <div class="s2c-field">
-            <label for="password">Password</label>
-            <input type="password" name="password" id="password" placeholder="Password" required>
-          </div>
-          <button type="submit" class="s2c-btn s2c-btn-primary">Login</button>
-          <p class="s2c-muted" style="margin-top:0.85rem"><a href="/">Back to home</a></p>
-        </form>
-      </div>
-    </div>
-  </div>
+<body class="s2c-app">
+  <%- include('../partials/home-background') %>
+  <%- include('../partials/site-nav', { activeNav: 'admin' }) %>
+  <main class="s2c-auth-stage s2c-home-fg">
+    <section class="s2c-card s2c-auth-card">
+      <h1 class="s2c-card-title">Admin login</h1>
+      <p class="s2c-card-sub">Access the Nagar Nigam control panel.</p>
+      <% if (typeof error !== 'undefined' && error) { %>
+        <div class="s2c-error"><%= error %></div>
+      <% } %>
+      <form method="post" action="/AdminLogin">
+        <div class="s2c-field">
+          <label for="Username">Username</label>
+          <input id="Username" type="text" name="Username" placeholder="admin" required>
+        </div>
+        <div class="s2c-field">
+          <label for="password">Password</label>
+          <input id="password" type="password" name="password" placeholder="Password" required>
+        </div>
+        <button type="submit" class="s2c-btn s2c-btn-primary s2c-btn-block">Login</button>
+        <p style="margin-top:1rem"><a class="s2c-link" href="/">← Back to home</a></p>
+      </form>
+    </section>
+  </main>
 </body>
 </html>

@@ -1,24 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <%- include('../partials/s2c-head', { title: 'Page not found | Swipe2Clean' }) %>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page not found | Swipe2Clean</title>
+  <link rel="icon" type="image/x-icon" href="/images/logo.jpg">
+  <link rel="stylesheet" href="/css/home-bg.css">
+  <link rel="stylesheet" href="/css/s2c-system.css">
 </head>
-<body>
-  <div class="s2c-auth">
-    <div class="s2c-auth-card" style="grid-template-columns:1fr;max-width:520px;text-align:center">
-      <div class="s2c-auth-forms">
-        <p class="s2c-muted" style="margin:0 0 .35rem;font-weight:700;letter-spacing:.08em">ERROR 404</p>
-        <h1 class="s2c-page-title">Page not found</h1>
-        <p class="s2c-page-sub">The page you requested does not exist or is temporarily unavailable.</p>
-        <div style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap">
-          <a class="s2c-btn s2c-btn-primary" href="/">Go home</a>
-          <a class="s2c-btn s2c-btn-ghost" href="/YourPost">Community</a>
-        </div>
-        <p class="s2c-muted" style="margin-top:1.25rem;font-size:.9rem">
-          7500211114 · vibhudixit88@gmail.com
-        </p>
-      </div>
-    </div>
-  </div>
+<body class="s2c-app">
+  <%- include('../partials/home-background') %>
+  <%- include('../partials/site-nav') %>
+  <main class="s2c-auth-stage s2c-home-fg">
+    <section class="s2c-card s2c-auth-card" style="text-align:center">
+      <h1 class="s2c-card-title">Page not found</h1>
+      <p class="s2c-card-sub">The page you requested does not exist or is temporarily unavailable.</p>
+      <a class="s2c-btn s2c-btn-primary" href="/">Go home</a>
+    </section>
+  </main>
 </body>
 </html>

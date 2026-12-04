@@ -1,43 +1,28 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <%- include('../partials/s2c-head', { title: 'Business Profile | Swipe2Clean' }) %>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Business Profile | Swipe2Clean</title>
+  <link rel="icon" type="image/x-icon" href="/images/logo.jpg">
+  <link rel="stylesheet" href="/css/home-bg.css">
+  <link rel="stylesheet" href="/css/s2c-system.css">
 </head>
-<body class="s2c-page">
-  <nav class="s2c-shell-nav">
-    <a href="/Business" class="logo">Swipe2Clean Business</a>
-    <div class="s2c-shell-actions">
-      <a class="s2c-btn s2c-btn-ghost" href="/Business">Marketplace</a>
-      <a class="s2c-btn s2c-btn-primary" href="/">Home</a>
-    </div>
-  </nav>
-
-  <div class="s2c-util-wrap" style="max-width:720px">
-    <section class="s2c-card" style="text-align:center;padding:2rem">
-      <div class="s2c-avatar" style="width:88px;height:88px;margin:0 auto 1rem">
-        <img src="/images/user.png" alt="<%= user.username %>" onerror="this.src='/images/default.png'">
+<body class="s2c-app">
+  <%- include('../partials/home-background') %>
+  <%- include('../partials/site-nav', { activeNav: 'business' }) %>
+  <div class="s2c-page-shell s2c-home-fg" style="max-width:720px">
+    <section class="s2c-card" style="text-align:center">
+      <img src="/images/user.png" alt="<%= user.username %>" onerror="this.src='/images/default.png'" style="width:84px;height:84px;border-radius:50%;object-fit:cover;margin:0 auto 1rem;display:block">
+      <h1 class="s2c-card-title"><%= user.username %></h1>
+      <p class="s2c-card-sub">Business worker account</p>
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;text-align:left;margin-top:1rem">
+        <div class="s2c-card" style="box-shadow:none"><p class="s2c-card-sub" style="margin:0">Purchases</p><strong style="font-size:1.4rem;color:#0F6C95"><%= Number(user.purchases || 0) %></strong></div>
+        <div class="s2c-card" style="box-shadow:none"><p class="s2c-card-sub" style="margin:0">Sales</p><strong style="font-size:1.4rem;color:#0F6C95"><%= Number(user.sales || 0) %></strong></div>
+        <div class="s2c-card" style="box-shadow:none"><p class="s2c-card-sub" style="margin:0">Profit</p><strong style="font-size:1.4rem;color:#0F6C95">₹<%= Number(user.profit || 0) %></strong></div>
       </div>
-      <h1 class="s2c-page-title" style="margin-bottom:.25rem"><%= user.username %></h1>
-      <p class="s2c-page-sub">Business worker account</p>
-
-      <div class="s2c-grid-3" style="text-align:left;margin-top:1.25rem">
-        <div class="s2c-card s2c-stat" style="box-shadow:none">
-          <h3>Purchases</h3>
-          <div class="value"><%= Number(user.purchases || 0) %></div>
-        </div>
-        <div class="s2c-card s2c-stat" style="box-shadow:none">
-          <h3>Sales</h3>
-          <div class="value"><%= Number(user.sales || 0) %></div>
-        </div>
-        <div class="s2c-card s2c-stat" style="box-shadow:none">
-          <h3>Profit</h3>
-          <div class="value">₹<%= Number(user.profit || 0) %></div>
-        </div>
-      </div>
-
-      <p class="s2c-muted" style="margin-top:1rem">
-        Last login: <%= user.lastLogin ? new Date(user.lastLogin).toLocaleString() : '—' %>
-      </p>
+      <p class="s2c-card-sub" style="margin-top:1rem">Last login: <%= user.lastLogin ? new Date(user.lastLogin).toLocaleString() : '—' %></p>
+      <a class="s2c-btn s2c-btn-ghost" href="/Business">Back to marketplace</a>
     </section>
   </div>
 </body>

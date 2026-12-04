@@ -1,54 +1,54 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <%- include('../partials/s2c-head', { title: 'Profile | Swipe2Clean' }) %>
+  <%- include('../partials/community-head', { title: 'Profile | Swipe2Clean' }) %>
 </head>
-<body class="s2c-page">
-  <%- include('../partials/community-nav', { user }) %>
-  <div class="s2c-layout">
-    <%- include('../partials/community-sidebar', { user, activeNav: 'feed' }) %>
-    <main class="s2c-main">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap">
-        <div>
-          <h1 class="s2c-page-title">Profile</h1>
-          <p class="s2c-page-sub">Your account details and posts.</p>
-        </div>
-        <a class="s2c-btn s2c-btn-primary" href="/Profile/edit">Edit profile</a>
-      </div>
-
-      <section class="s2c-card" style="margin-bottom:1.25rem">
-        <div class="s2c-grid-2">
-          <div><p class="s2c-muted">First name</p><strong><%= user.fname || '—' %></strong></div>
-          <div><p class="s2c-muted">Last name</p><strong><%= user.lname || '—' %></strong></div>
-          <div><p class="s2c-muted">Username</p><strong><%= user.username %></strong></div>
-          <div><p class="s2c-muted">Email</p><strong><%= user.email %></strong></div>
-          <div><p class="s2c-muted">Last login</p><strong><%= user.lastLogin ? new Date(user.lastLogin).toLocaleString() : 'Never' %></strong></div>
-          <div><p class="s2c-muted">Posts</p><strong><%= user.posts ? user.posts.length : 0 %></strong></div>
-          <div><p class="s2c-muted">Followers</p><strong><%= user.followers ? user.followers.length : 0 %></strong></div>
-          <div><p class="s2c-muted">Following</p><strong><%= user.following ? user.following.length : 0 %></strong></div>
-        </div>
-      </section>
-
-      <h2 class="s2c-page-title" style="font-size:1.25rem">Your posts</h2>
-      <% if (!user.posts || !user.posts.length) { %>
-        <div class="s2c-card s2c-empty">No posts yet. <a href="/CreatePost">Create one</a>.</div>
-      <% } else { %>
-        <div class="s2c-grid-2">
-          <% user.posts.forEach(post => { %>
-            <article class="s2c-card">
-              <p style="margin:0 0 0.75rem"><%= post.content %></p>
-              <% if (post.image) { %>
-                <img src="<%= post.image.startsWith('/') || post.image.startsWith('http') ? post.image : ('/' + post.image) %>" alt="Post image" style="border-radius:10px;max-height:220px;width:100%;object-fit:cover">
-              <% } %>
-              <p class="s2c-muted" style="margin:0.75rem 0 0;font-size:0.85rem">
-                <%= post.createdAt ? new Date(post.createdAt).toLocaleString() : '' %>
-              </p>
-            </article>
-          <% }) %>
-        </div>
-      <% } %>
-    </main>
-  </div>
+<body>
+  <%- include('../partials/community-nav') %>
   <%- include('../partials/feedback-widget') %>
+  <main class="s2c-home-fg">
+    <div class="container dash-two-col">
+      <%- include('../partials/community-sidebar', { activeNav: 'feed' }) %>
+      <div class="middle">
+        <div class="dash-middle">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1rem">
+            <div>
+              <h1>Profile</h1>
+              <p class="lead">Your account details and posts.</p>
+            </div>
+            <a class="btn btn-primary" href="/Profile/edit">Edit profile</a>
+          </div>
+          <div class="dash-grid-2">
+            <div class="dash-stat"><h3>First name</h3><div class="value" style="font-size:1.1rem"><%= user.fname || '—' %></div></div>
+            <div class="dash-stat"><h3>Last name</h3><div class="value" style="font-size:1.1rem"><%= user.lname || '—' %></div></div>
+            <div class="dash-stat"><h3>Username</h3><div class="value" style="font-size:1.1rem"><%= user.username %></div></div>
+            <div class="dash-stat"><h3>Email</h3><div class="value" style="font-size:1.05rem"><%= user.email %></div></div>
+            <div class="dash-stat"><h3>Last login</h3><div class="value" style="font-size:1rem"><%= user.lastLogin ? new Date(user.lastLogin).toLocaleString() : 'Never' %></div></div>
+            <div class="dash-stat"><h3>Posts</h3><div class="value"><%= user.posts ? user.posts.length : 0 %></div></div>
+          </div>
+        </div>
+        <div class="dash-middle">
+          <h2>Your posts</h2>
+          <% if (!user.posts || !user.posts.length) { %>
+            <div class="dash-empty">No posts yet. <a href="/CreatePost">Create one</a>.</div>
+          <% } else { %>
+            <div class="dash-grid-2">
+              <% user.posts.forEach(post => { %>
+                <article class="dash-card">
+                  <p><%= post.content %></p>
+                  <% if (post.image) { %>
+                    <img src="<%= post.image.startsWith('/') || post.image.startsWith('http') ? post.image : ('/' + post.image) %>" alt="Post image" style="border-radius:10px;max-height:220px;width:100%;object-fit:cover;margin-top:0.75rem">
+                  <% } %>
+                  <p class="text-muted" style="margin-top:0.75rem;font-size:0.85rem;color:#6b7280">
+                    <%= post.createdAt ? new Date(post.createdAt).toLocaleString() : '' %>
+                  </p>
+                </article>
+              <% }) %>
+            </div>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </main>
 </body>
 </html>

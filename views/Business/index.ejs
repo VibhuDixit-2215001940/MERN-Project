@@ -1,33 +1,32 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <%- include('../partials/s2c-head', { title: 'Business | Swipe2Clean' }) %>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Business | Swipe2Clean</title>
+  <link rel="icon" type="image/x-icon" href="/images/logo.jpg">
+  <link rel="stylesheet" href="/css/home-bg.css">
+  <link rel="stylesheet" href="/css/s2c-system.css">
 </head>
-<body class="s2c-page">
-  <nav class="s2c-shell-nav">
-    <a href="/Business" class="logo">Swipe2Clean Business</a>
-    <div class="s2c-shell-actions">
-      <a class="s2c-btn s2c-btn-ghost" href="/">Home</a>
+<body class="s2c-app">
+  <%- include('../partials/home-background') %>
+  <%- include('../partials/site-nav', { activeNav: 'business' }) %>
+  <div class="s2c-page-shell s2c-home-fg">
+    <div class="s2c-page-hero" style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:end">
+      <div>
+        <h1>Listed materials</h1>
+        <p>Buy recyclable stock from verified partners.</p>
+      </div>
       <a class="s2c-btn s2c-btn-primary" href="/BusinessProfile">Profile</a>
     </div>
-  </nav>
-
-  <div class="s2c-util-wrap">
-    <div class="s2c-util-hero" style="padding-bottom:1rem">
-      <h1>Listed materials</h1>
-      <p class="s2c-page-sub">Buy recyclable stock from verified partners.</p>
-    </div>
-
-    <div class="s2c-grid-3">
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem">
       <article class="s2c-card">
-        <img src="/images/New-3.png" alt="Recyclable metal cans" style="border-radius:12px;height:180px;width:100%;object-fit:cover;margin-bottom:1rem" onerror="this.style.display='none'">
-        <h3 style="margin:0 0 .35rem">Recyclable metal cans</h3>
-        <p class="s2c-muted" style="margin:0 0 1rem">Recyclable scrap ready for bulk purchase.</p>
-        <div class="row" style="display:flex;justify-content:space-between;margin:.35rem 0;color:var(--s2c-muted)"><span>Stock</span><strong>10,000 kg</strong></div>
-        <div class="row" style="display:flex;justify-content:space-between;margin:.35rem 0;color:var(--s2c-muted)"><span>Min purchase</span><strong>50 kg</strong></div>
-        <div class="row" style="display:flex;justify-content:space-between;margin:.35rem 0;color:var(--s2c-muted)"><span>Max purchase</span><strong>400 kg</strong></div>
-        <div class="row" style="display:flex;justify-content:space-between;margin:.35rem 0 1rem;color:var(--s2c-muted)"><span>Price</span><strong>₹80 / kg</strong></div>
-        <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+        <img src="/images/New-3.png" alt="Recyclable metal cans" style="width:100%;height:180px;object-fit:cover;border-radius:10px;margin-bottom:1rem" onerror="this.style.display='none'">
+        <h2 class="s2c-card-title" style="font-size:1.15rem">Recyclable metal cans</h2>
+        <p class="s2c-card-sub">Recyclable scrap ready for bulk purchase.</p>
+        <p style="display:flex;justify-content:space-between;margin:.35rem 0;color:#6b7280"><span>Stock</span><strong>10,000 kg</strong></p>
+        <p style="display:flex;justify-content:space-between;margin:.35rem 0;color:#6b7280"><span>Price</span><strong>₹80 / kg</strong></p>
+        <div style="display:flex;gap:.5rem;margin-top:1rem;flex-wrap:wrap">
           <button class="s2c-btn s2c-btn-primary" type="button">Buy</button>
           <button class="s2c-btn s2c-btn-ghost" type="button">Add to cart</button>
         </div>

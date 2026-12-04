@@ -1,27 +1,63 @@
 <% 
   const active = typeof activeNav !== 'undefined' ? activeNav : '';
-  const sideUser = typeof user !== 'undefined' && user ? user : null;
-  const sideName = sideUser ? (sideUser.fname || sideUser.username || 'Member') : (typeof userName !== 'undefined' ? userName : 'Member');
-  const sideImage = sideUser && sideUser.image ? sideUser.image : (typeof userImage !== 'undefined' && userImage ? userImage : '/images/default.png');
+  const sideName = typeof userName !== 'undefined' && userName ? userName : (typeof user !== 'undefined' && user ? (user.fname || user.username || 'Guest') : 'Guest');
+  const sideImage = typeof userImage !== 'undefined' && userImage ? userImage : (typeof user !== 'undefined' && user && user.image ? user.image : 'images/default.png');
 %>
-<aside class="s2c-sidebar-card">
-  <a class="s2c-profile-chip" href="/Profile">
-    <div class="s2c-avatar"><img src="<%= sideImage %>" alt="<%= sideName %>"></div>
-    <div>
-      <h4><%= sideName %></h4>
-      <p>Community member</p>
+<div class="left">
+  <a href="/Profile" class="profile">
+    <div class="profile-photo">
+      <img src="<%= sideImage %>" alt="Profile Picture">
+    </div>
+    <div class="handel">
+      <h4><%= sideName %> <i class="fa-solid fa-pen"></i></h4>
+      <p class="text-muted">bio...</p>
     </div>
   </a>
-  <ul class="s2c-side-nav">
-    <li><a class="<%= active === 'feed' ? 'active' : '' %>" href="/YourPost"><i class="fa-solid fa-newspaper"></i><span>Feed</span></a></li>
-    <li><a class="<%= active === 'events' ? 'active' : '' %>" href="/Event"><i class="fa-solid fa-calendar-days"></i><span>Events</span></a></li>
-    <li><a class="<%= active === 'wallet' ? 'active' : '' %>" href="/Wallet"><i class="fa-solid fa-wallet"></i><span>Wallet</span></a></li>
-    <li><a class="<%= active === 'complain' ? 'active' : '' %>" href="/Complain"><i class="fa-solid fa-triangle-exclamation"></i><span>Complain</span></a></li>
-    <li><a class="<%= active === 'leaderboard' ? 'active' : '' %>" href="/leaderboard"><i class="fa-solid fa-trophy"></i><span>Leaderboard</span></a></li>
-    <li><a class="<%= active === 'certificate' ? 'active' : '' %>" href="/Certificate"><i class="fa-solid fa-certificate"></i><span>Certificate</span></a></li>
-    <li><a href="/logout"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a></li>
-  </ul>
-  <div style="margin-top:0.85rem">
-    <a class="s2c-btn s2c-btn-primary" style="width:100%" href="/CreatePost">Create Post</a>
+  <div class="sidebar">
+    <ul>
+      <li>
+        <a class="menu-item <%= active === 'feed' ? 'active' : '' %>" href="/YourPost">
+          <i class="fa-solid fa-newspaper"></i>
+          <span><h3>Feed</h3></span>
+        </a>
+      </li>
+      <li>
+        <a class="menu-item <%= active === 'events' ? 'active' : '' %>" href="/Event">
+          <i class="fa-solid fa-calendar-days"></i>
+          <span><h3>Events</h3></span>
+        </a>
+      </li>
+      <li>
+        <a class="menu-item <%= active === 'wallet' ? 'active' : '' %>" href="/Wallet">
+          <i class="fa-solid fa-wallet"></i>
+          <span><h3>Wallet</h3></span>
+        </a>
+      </li>
+      <li>
+        <a class="menu-item <%= active === 'complain' ? 'active' : '' %>" href="/Complain">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+          <span><h3>Complain</h3></span>
+        </a>
+      </li>
+      <li>
+        <a class="menu-item <%= active === 'leaderboard' ? 'active' : '' %>" href="/leaderboard">
+          <i class="fa-solid fa-trophy"></i>
+          <span><h3>Leaderboard</h3></span>
+        </a>
+      </li>
+      <li>
+        <a class="menu-item <%= active === 'certificate' ? 'active' : '' %>" href="/Certificate">
+          <i class="fa-solid fa-certificate"></i>
+          <span><h3>Certificate</h3></span>
+        </a>
+      </li>
+      <li>
+        <a class="menu-item" href="/logout">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span><h3>Logout</h3></span>
+        </a>
+      </li>
+    </ul>
   </div>
-</aside>
+  <a href="/CreatePost"><label for="create-post" class="btn btn-primary">Create Post</label></a>
+</div>

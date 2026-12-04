@@ -29,19 +29,21 @@
 }
 
 body {
-    background: #f5f5f5;
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Poppins', 'Be Vietnam Pro', sans-serif;
     color: var(--color-dark);
-    background-image: repeating-linear-gradient(to bottom, rgb(237, 133, 20), white, rgb(0, 162, 0));
     overflow-x: hidden;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
+    background: transparent;
+}
+
+nav {
+    background-color: rgba(255, 255, 255, 0.96) !important;
+    backdrop-filter: blur(8px);
 }
 
 .container {
-    width: 80%;
+    width: min(92%, 1280px);
     margin: 0 auto;
-    padding: 0 20px;
+    padding: 0 16px;
 }
 
 .profile-photo {
@@ -133,9 +135,10 @@ main {
 
 main .container {
     display: grid;
-    grid-template-columns: 18vw auto 20vw;
-    column-gap: 2rem;
+    grid-template-columns: 240px minmax(0, 1fr) 300px;
+    column-gap: 1.5rem;
     position: relative;
+    align-items: start;
 }
 
 main .container .left {
@@ -442,12 +445,12 @@ table tbody tr:nth-child(even) {
     }
 
     main .container {
-        grid-template-columns: 5rem auto 30vw;
+        grid-template-columns: 72px minmax(0, 1fr) 260px;
         gap: 1rem;
     }
 
     .left {
-        width: 5rem;
+        width: 72px;
         z-index: 5;
     }
 
@@ -489,27 +492,24 @@ table tbody tr:nth-child(even) {
 
 #feedback-main {
     display: none;
-    float: left;
-    padding-top: 0px;
-    z-index: 9;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    z-index: 60;
+    place-items: center;
+}
+
+#feedback-main[style*="block"] {
+    display: grid !important;
 }
 
 #feedback-div {
-    background-color: rgba(9, 9, 9, 0.4);
-    padding-left: 35px;
-    padding-right: 35px;
-    padding-top: 35px;
-    padding-bottom: 50px;
-    width: 450px;
-    float: left;
-    left: 50%;
-    position: absolute;
-    margin-top: 30px;
-    margin-left: -260px;
-    -moz-border-radius: 7px;
-    -webkit-border-radius: 7px;
-    z-index: 50;
-    position: fixed;
+    background-color: #fff;
+    padding: 35px 35px 50px;
+    width: min(450px, calc(100% - 2rem));
+    border-radius: 1rem;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.15);
+    z-index: 61;
 }
 
 .feedback-input {

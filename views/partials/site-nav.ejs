@@ -1,0 +1,17 @@
+<% const active = typeof activeNav !== 'undefined' ? activeNav : ''; %>
+<header class="s2c-site-header s2c-home-fg">
+  <nav class="s2c-site-nav">
+    <a href="/" class="s2c-brand">
+      <img src="/images/logo.jpg" alt="Swipe2Clean">
+      <span>Swipe2Clean</span>
+    </a>
+    <div class="s2c-site-links">
+      <a href="/" class="<%= active === 'home' ? 'is-active' : '' %>">Home</a>
+      <a href="/#Events" class="<%= active === 'events' ? 'is-active' : '' %>">Events</a>
+      <a href="https://contactvibhu.netlify.app/" target="_blank" rel="noopener">Contact</a>
+      <a href="/AdminLogin" class="<%= active === 'admin' ? 'is-active' : '' %>">Admin</a>
+      <a href="/BusinessLogin" class="<%= active === 'business' ? 'is-active' : '' %>">Business</a>
+      <a href="https://mywaste.netlify.app/" target="_blank" rel="noopener">3R's✨</a>
+    </div>
+  </nav>
+</header>

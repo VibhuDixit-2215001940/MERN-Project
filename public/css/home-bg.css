@@ -1,0 +1,79 @@
+/* Global Swipe2Clean background — same Tiranga + truck art as home dashboard */
+
+html,
+body {
+  min-height: 100vh;
+  background: #ffffff;
+}
+
+.s2c-home-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.s2c-home-bg-flag {
+  position: absolute;
+  opacity: 0.32;
+  left: -28rem;
+  bottom: -10rem;
+  height: 900px;
+  width: 900px;
+  max-width: none;
+  object-fit: contain;
+  user-select: none;
+}
+
+.s2c-home-bg-hero {
+  position: absolute;
+  right: 0;
+  bottom: -5.1rem;
+  width: min(1000px, 70vw);
+  height: auto;
+  max-height: 620px;
+  max-width: none;
+  object-fit: contain;
+  object-position: right bottom;
+  user-select: none;
+  opacity: 0.92;
+}
+
+.s2c-home-fg {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 1100px) {
+  .s2c-home-bg-flag {
+    left: -20rem;
+    bottom: -8rem;
+    height: 700px;
+    width: 700px;
+  }
+
+  .s2c-home-bg-hero {
+    width: min(720px, 75vw);
+    bottom: -3rem;
+    opacity: 0.75;
+  }
+}
+
+@media (max-width: 700px) {
+  .s2c-home-bg-flag {
+    left: -12rem;
+    bottom: -6rem;
+    height: 480px;
+    width: 480px;
+    opacity: 0.22;
+  }
+
+  .s2c-home-bg-hero {
+    width: 110%;
+    right: -8%;
+    bottom: -1rem;
+    opacity: 0.45;
+  }
+}

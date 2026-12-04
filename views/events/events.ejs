@@ -1,37 +1,38 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <%- include('../partials/s2c-head', { title: 'Events | Swipe2Clean' }) %>
+  <%- include('../partials/community-head', { title: 'Events | Swipe2Clean' }) %>
 </head>
-<body class="s2c-page">
-  <%- include('../partials/community-nav', { user }) %>
-  <div class="s2c-layout">
-    <%- include('../partials/community-sidebar', { user, activeNav: 'events' }) %>
-    <main class="s2c-main">
-      <h1 class="s2c-page-title">Events</h1>
-      <p class="s2c-page-sub">Join clean-up drives, workshops, and community campaigns.</p>
-
-      <% if (!events || !events.length) { %>
-        <div class="s2c-card s2c-empty">No events published yet.</div>
-      <% } else { %>
-        <div style="display:grid;gap:1rem">
-          <% events.forEach((event, idx) => { %>
-            <article class="s2c-event">
-              <img src="/images/event-<%= (idx % 3) + 1 %>.png" alt="<%= event.name %>" onerror="this.src='/images/event-1.png'">
-              <div>
-                <h3><%= event.name %></h3>
-                <p><i class="fa-solid fa-location-dot"></i> <%= event.location %> · <%= event.venue %></p>
-                <p><i class="fa-regular fa-calendar"></i> <%= event.date ? new Date(event.date).toLocaleDateString('en-IN', { day:'numeric', month:'short', year:'numeric' }) : 'TBA' %></p>
-                <p><%= event.description %></p>
-                <p><strong><%= Number(event.price || 0) === 0 ? 'Free' : ('₹' + event.price) %></strong></p>
-                <button type="button" class="s2c-btn s2c-btn-primary" style="margin-top:0.5rem">Participate</button>
-              </div>
-            </article>
-          <% }) %>
-        </div>
-      <% } %>
-    </main>
-  </div>
+<body>
+  <%- include('../partials/community-nav') %>
   <%- include('../partials/feedback-widget') %>
+  <main class="s2c-home-fg">
+    <div class="container dash-two-col">
+      <%- include('../partials/community-sidebar', { activeNav: 'events' }) %>
+      <div class="middle">
+        <div class="dash-middle">
+          <h1>Events</h1>
+          <p class="lead">Join clean-up drives, workshops, and community campaigns.</p>
+          <% if (!events || !events.length) { %>
+            <div class="dash-empty">No events published yet.</div>
+          <% } else { %>
+            <% events.forEach((event, idx) => { %>
+              <article class="dash-event">
+                <img src="/images/event-<%= (idx % 3) + 1 %>.png" alt="<%= event.name %>" onerror="this.src='/images/event-1.png'">
+                <div>
+                  <h3><%= event.name %></h3>
+                  <p><i class="fa-solid fa-location-dot"></i> <%= event.location %> · <%= event.venue %></p>
+                  <p><i class="fa-regular fa-calendar"></i> <%= event.date ? new Date(event.date).toLocaleDateString('en-IN', { day:'numeric', month:'short', year:'numeric' }) : 'TBA' %></p>
+                  <p><%= event.description %></p>
+                  <p><strong><%= Number(event.price || 0) === 0 ? 'Free' : ('₹' + event.price) %></strong></p>
+                  <label class="btn btn-primary" style="margin-top:0.5rem">Participate</label>
+                </div>
+              </article>
+            <% }) %>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </main>
 </body>
 </html>

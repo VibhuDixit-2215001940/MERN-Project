@@ -1,0 +1,402 @@
+/* Swipe2Clean global design system — cohesive across all routes */
+
+@import url("https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap");
+
+:root {
+  --s2c-primary: #0F6C95;
+  --s2c-primary-dark: #0a5576;
+  --s2c-ink: #1f2937;
+  --s2c-muted: #6b7280;
+  --s2c-line: #e5e7eb;
+  --s2c-surface: #ffffff;
+  --s2c-saffron: #ed8514;
+  --s2c-green: #00a200;
+  --s2c-radius: 14px;
+  --s2c-radius-sm: 10px;
+  --s2c-shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
+  --s2c-shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.06);
+  --s2c-font: "Be Vietnam Pro", "Poppins", system-ui, sans-serif;
+  --s2c-nav-h: 72px;
+  --s2c-content: 1200px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.s2c-app {
+  font-family: var(--s2c-font);
+  color: var(--s2c-ink);
+  min-height: 100vh;
+}
+
+/* —— Site navbar (public routes, home-aligned) —— */
+.s2c-site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.s2c-site-nav {
+  width: min(100% - 2rem, var(--s2c-content));
+  margin: 0 auto;
+  min-height: var(--s2c-nav-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.s2c-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  text-decoration: none;
+  color: var(--s2c-ink);
+  font-weight: 700;
+  font-size: 1.35rem;
+}
+
+.s2c-brand img {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  object-fit: cover;
+  display: block;
+}
+
+.s2c-site-links {
+  display: flex;
+  align-items: center;
+  gap: 1.35rem;
+  flex-wrap: wrap;
+}
+
+.s2c-site-links a {
+  text-decoration: none;
+  color: var(--s2c-ink);
+  font-weight: 500;
+  font-size: 1rem;
+  transition: color 0.2s ease;
+}
+
+.s2c-site-links a:hover,
+.s2c-site-links a.is-active {
+  color: var(--s2c-primary);
+}
+
+/* —— Buttons —— */
+.s2c-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0.65rem 1.35rem;
+  border-radius: var(--s2c-radius-sm);
+  border: 1px solid transparent;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.s2c-btn-primary {
+  background: var(--s2c-primary);
+  color: #fff;
+}
+
+.s2c-btn-primary:hover {
+  background: var(--s2c-primary-dark);
+}
+
+.s2c-btn-dark {
+  background: #061201;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+}
+
+.s2c-btn-dark:hover {
+  background: #15803d;
+}
+
+.s2c-btn-ghost {
+  background: #fff;
+  color: var(--s2c-ink);
+  border-color: var(--s2c-line);
+}
+
+.s2c-btn-ghost:hover {
+  border-color: var(--s2c-primary);
+  color: var(--s2c-primary);
+}
+
+.s2c-btn-block {
+  width: 100%;
+}
+
+/* —— Cards —— */
+.s2c-card {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--s2c-line);
+  border-radius: var(--s2c-radius);
+  box-shadow: var(--s2c-shadow);
+  padding: 1.35rem 1.4rem;
+}
+
+.s2c-card-title {
+  margin: 0 0 0.35rem;
+  color: var(--s2c-primary);
+  font-size: 1.45rem;
+  font-weight: 700;
+}
+
+.s2c-card-sub {
+  margin: 0 0 1.15rem;
+  color: var(--s2c-muted);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+/* —— Forms —— */
+.s2c-field {
+  margin-bottom: 0.95rem;
+}
+
+.s2c-field label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--s2c-ink);
+}
+
+.s2c-field input,
+.s2c-field select,
+.s2c-field textarea {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-height: 46px;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--s2c-line);
+  border-radius: var(--s2c-radius-sm);
+  background: #fafafa;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--s2c-ink);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.s2c-field textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.s2c-field input:focus,
+.s2c-field select:focus,
+.s2c-field textarea:focus {
+  outline: none;
+  border-color: var(--s2c-primary);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(15, 108, 149, 0.15);
+}
+
+.s2c-tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.15rem;
+}
+
+.s2c-tabs button {
+  min-height: 40px;
+  padding: 0.45rem 1.1rem;
+  border: 1px solid var(--s2c-line);
+  border-radius: 999px;
+  background: #f3f4f6;
+  color: var(--s2c-ink);
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.s2c-tabs button.active {
+  background: var(--s2c-primary);
+  border-color: var(--s2c-primary);
+  color: #fff;
+}
+
+.s2c-error {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+  border-radius: var(--s2c-radius-sm);
+  padding: 0.7rem 0.9rem;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+}
+
+.s2c-link {
+  color: var(--s2c-primary);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.92rem;
+}
+
+.s2c-link:hover {
+  text-decoration: underline;
+}
+
+/* —— Auth stage —— */
+.s2c-auth-stage {
+  width: min(440px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: calc(var(--s2c-nav-h) + 2.5rem) 0 3rem;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.s2c-auth-card {
+  width: 100%;
+}
+
+.s2c-auth-card .s2c-card-title {
+  font-size: 1.6rem;
+}
+
+/* —— Utility page shell —— */
+.s2c-page-shell {
+  width: min(100% - 2rem, var(--s2c-content));
+  margin: 0 auto;
+  padding: calc(var(--s2c-nav-h) + 1.5rem) 0 2.5rem;
+}
+
+.s2c-page-hero {
+  margin-bottom: 1.25rem;
+}
+
+.s2c-page-hero h1 {
+  margin: 0 0 0.35rem;
+  color: var(--s2c-primary);
+  font-size: 1.75rem;
+}
+
+.s2c-page-hero p {
+  margin: 0;
+  color: var(--s2c-muted);
+}
+
+/* —— Tables —— */
+.s2c-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.s2c-table th,
+.s2c-table td {
+  text-align: left;
+  padding: 0.8rem 0.65rem;
+  border-bottom: 1px solid var(--s2c-line);
+}
+
+.s2c-table th {
+  background: var(--s2c-primary);
+  color: #fff;
+  font-weight: 600;
+}
+
+.s2c-table tr:nth-child(even) td {
+  background: #f9fafb;
+}
+
+/* —— Community page content polish —— */
+.dash-middle {
+  background: rgba(255, 255, 255, 0.95) !important;
+  border: 1px solid var(--s2c-line);
+  border-radius: var(--s2c-radius) !important;
+  box-shadow: var(--s2c-shadow) !important;
+  padding: 1.35rem !important;
+}
+
+.dash-middle h1,
+.dash-middle h2 {
+  color: var(--s2c-primary) !important;
+}
+
+.dash-form input,
+.dash-form select,
+.dash-form textarea {
+  border: 1px solid var(--s2c-line) !important;
+  border-radius: var(--s2c-radius-sm) !important;
+  min-height: 44px;
+  background: #fafafa !important;
+}
+
+.dash-form input:focus,
+.dash-form select:focus,
+.dash-form textarea:focus {
+  border-color: var(--s2c-primary) !important;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(15, 108, 149, 0.15);
+  background: #fff !important;
+}
+
+.btn.btn-primary {
+  background: var(--s2c-primary) !important;
+  border-radius: var(--s2c-radius-sm) !important;
+  min-height: 42px;
+  font-weight: 600;
+}
+
+.dash-table th {
+  background: var(--s2c-primary);
+  color: #fff !important;
+}
+
+.dash-admin-side {
+  background: rgba(255, 255, 255, 0.96) !important;
+  border-right: 1px solid var(--s2c-line);
+}
+
+.dash-card,
+.dash-kpi,
+.dash-stat {
+  background: rgba(255, 255, 255, 0.95) !important;
+  border: 1px solid var(--s2c-line);
+  box-shadow: var(--s2c-shadow-sm) !important;
+}
+
+.dash-shell-nav {
+  background: rgba(255, 255, 255, 0.96) !important;
+  border-bottom: 1px solid var(--s2c-line);
+  backdrop-filter: blur(8px);
+}
+
+@media (max-width: 900px) {
+  .s2c-site-links a:nth-child(n + 4) {
+    display: none;
+  }
+
+  .s2c-auth-stage {
+    align-items: flex-start;
+    padding-top: calc(var(--s2c-nav-h) + 1.5rem);
+  }
+
+  .s2c-page-shell [style*="grid-template-columns:repeat(3"] ,
+  .s2c-page-shell [style*="grid-template-columns:repeat(4"] {
+    grid-template-columns: 1fr !important;
+  }
+}

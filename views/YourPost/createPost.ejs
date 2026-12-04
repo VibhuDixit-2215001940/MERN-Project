@@ -1,33 +1,31 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <%- include('../partials/s2c-head', { title: 'Create Post | Swipe2Clean' }) %>
+  <%- include('../partials/community-head', { title: 'Create Post | Swipe2Clean' }) %>
 </head>
-<body class="s2c-page">
-  <%- include('../partials/community-nav', { user }) %>
-  <div class="s2c-layout">
-    <%- include('../partials/community-sidebar', { user, activeNav: 'feed' }) %>
-    <main class="s2c-main">
-      <h1 class="s2c-page-title">Create post</h1>
-      <p class="s2c-page-sub">Share a cleanliness update with the community.</p>
-      <section class="s2c-card">
-        <form class="s2c-form" action="/CreatePost" method="POST" enctype="multipart/form-data" style="max-width:none">
-          <div class="s2c-field">
+<body>
+  <%- include('../partials/community-nav') %>
+  <%- include('../partials/feedback-widget') %>
+  <main class="s2c-home-fg">
+    <div class="container dash-two-col">
+      <%- include('../partials/community-sidebar', { activeNav: 'feed' }) %>
+      <div class="middle">
+        <div class="dash-middle">
+          <h1>Create post</h1>
+          <p class="lead">Share a cleanliness update with the community.</p>
+          <form class="dash-form" action="/CreatePost" method="POST" enctype="multipart/form-data">
             <label for="content">What's happening?</label>
             <textarea id="content" name="content" rows="5" required placeholder="Describe your clean-up, complaint follow-up, or tip..."></textarea>
-          </div>
-          <div class="s2c-field">
             <label for="image">Image (optional)</label>
             <input id="image" type="file" name="image" accept="image/*">
-          </div>
-          <div style="display:flex;gap:0.75rem;flex-wrap:wrap">
-            <button type="submit" class="s2c-btn s2c-btn-primary">Publish</button>
-            <a class="s2c-btn s2c-btn-ghost" href="/YourPost">Back to feed</a>
-          </div>
-        </form>
-      </section>
-    </main>
-  </div>
-  <%- include('../partials/feedback-widget') %>
+            <div style="display:flex;gap:0.75rem;flex-wrap:wrap">
+              <button type="submit" class="btn btn-primary">Publish</button>
+              <a class="btn btn-primary" href="/YourPost" style="background:#6b7280">Back to feed</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
 </body>
 </html>

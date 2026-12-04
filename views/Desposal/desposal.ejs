@@ -1,60 +1,37 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <%- include('../partials/s2c-head', { title: 'Disposal | Swipe2Clean' }) %>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Disposal | Swipe2Clean</title>
+  <link rel="icon" type="image/x-icon" href="/images/logo.jpg">
+  <link rel="stylesheet" href="/css/home-bg.css">
+  <link rel="stylesheet" href="/css/s2c-system.css">
 </head>
-<body class="s2c-page">
-  <nav class="s2c-shell-nav">
-    <a href="/" class="logo">Swipe2Clean</a>
-    <div class="s2c-shell-actions">
-      <a class="s2c-btn s2c-btn-ghost" href="/Admin">Admin</a>
-      <a class="s2c-btn s2c-btn-primary" href="/">Home</a>
+<body class="s2c-app">
+  <%- include('../partials/home-background') %>
+  <%- include('../partials/site-nav') %>
+  <div class="s2c-page-shell s2c-home-fg">
+    <div class="s2c-page-hero">
+      <h1>Disposal overview</h1>
+      <p>Monitor waste inventory categories and pickup history.</p>
     </div>
-  </nav>
-
-  <div class="s2c-util-hero">
-    <h1>Disposal overview</h1>
-    <p class="s2c-page-sub">Monitor waste inventory categories and pickup history.</p>
-  </div>
-
-  <div class="s2c-util-wrap">
-    <div class="s2c-kpi-grid">
-      <div class="s2c-kpi"><span>Total waste</span><strong>75%</strong></div>
-      <div class="s2c-kpi"><span>Biodegradable</span><strong>75%</strong></div>
-      <div class="s2c-kpi"><span>E-waste</span><strong>75%</strong></div>
-      <div class="s2c-kpi"><span>Plastic</span><strong>75%</strong></div>
+    <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin-bottom:1.25rem">
+      <div class="s2c-card"><p class="s2c-card-sub" style="margin:0">Total waste</p><strong style="font-size:1.5rem;color:#0F6C95">75%</strong></div>
+      <div class="s2c-card"><p class="s2c-card-sub" style="margin:0">Biodegradable</p><strong style="font-size:1.5rem;color:#0F6C95">75%</strong></div>
+      <div class="s2c-card"><p class="s2c-card-sub" style="margin:0">E-waste</p><strong style="font-size:1.5rem;color:#0F6C95">75%</strong></div>
+      <div class="s2c-card"><p class="s2c-card-sub" style="margin:0">Plastic</p><strong style="font-size:1.5rem;color:#0F6C95">75%</strong></div>
     </div>
-
     <section class="s2c-card">
-      <h2 style="margin:0 0 1rem;font-size:1.15rem">Pickup history</h2>
+      <h2 class="s2c-card-title" style="font-size:1.15rem">Pickup history</h2>
       <table class="s2c-table">
         <thead>
-          <tr>
-            <th>UID</th>
-            <th>Time / date</th>
-            <th>Type</th>
-            <th>Location</th>
-          </tr>
+          <tr><th>UID</th><th>Time / date</th><th>Type</th><th>Location</th></tr>
         </thead>
         <tbody>
-          <tr>
-            <td>PU-1021</td>
-            <td>Sun, 10:00 AM</td>
-            <td>Mixed</td>
-            <td>Sector 15, Mathura</td>
-          </tr>
-          <tr>
-            <td>PU-1022</td>
-            <td>Sun, 10:25 AM</td>
-            <td>Plastic</td>
-            <td>BSA College Road</td>
-          </tr>
-          <tr>
-            <td>PU-1023</td>
-            <td>Sun, 11:05 AM</td>
-            <td>Organic</td>
-            <td>Nagar Nigam Depot</td>
-          </tr>
+          <tr><td>PU-1021</td><td>Sun, 10:00 AM</td><td>Mixed</td><td>Sector 15, Mathura</td></tr>
+          <tr><td>PU-1022</td><td>Sun, 10:25 AM</td><td>Plastic</td><td>BSA College Road</td></tr>
+          <tr><td>PU-1023</td><td>Sun, 11:05 AM</td><td>Organic</td><td>Nagar Nigam Depot</td></tr>
         </tbody>
       </table>
     </section>
