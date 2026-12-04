@@ -29,10 +29,10 @@
     </div>
   </header>
 <div class="wrapper" >
-  <button id="popup" class="feedback-button" onclick="toggle_visibility()" name="Feedback">Feedback</button>
+  <button type="button" id="popup" class="feedback-button" name="Feedback">Feedback</button>
         <div id="feedback-main">
           <div id="feedback-div">
-            <form action="/submit-feedback" method="post" class="form" id="feedback-form1" name="form1" enctype="multipart/form-data">
+            <form action="/submit-feedback" method="post" class="form" id="feedback-form1" name="form1">
                 <p class="name">
                   <input name="userr" type="text" class="validate[required,custom[onlyLetter],length[0,100]] feedback-input" required placeholder="Name" id="feedback-name" />
                 </p>
@@ -302,46 +302,55 @@
     </script>
 
 <script>
-  function toggle_visibility() {
-var e = document.getElementById('feedback-main');
-if(e.style.display == 'block')
-e.style.display = 'none';
-else
-e.style.display = 'block';
-}
-</script>
-<script>
-  document.getElementById('feedback-form1').addEventListener('submit', async (e) => {
-    e.preventDefault();
+  (function () {
+    var btn = document.getElementById('popup');
+    var panel = document.getElementById('feedback-main');
+    var form = document.getElementById('feedback-form1');
 
-    const formData = new FormData(e.target);
-    const data = Object.fromEntries(formData.entries());
+    function openFeedback() { panel.style.display = 'block'; }
+    function closeFeedback() { panel.style.display = 'none'; }
 
-    try {
-        const response = await fetch('/submit-feedback', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify(data)
-        });
+    if (btn) btn.addEventListener('click', function () {
+      if (panel.style.display === 'block') closeFeedback();
+      else openFeedback();
+    });
 
-        const result = await response.json();
-
-        if (response.ok) {
-            alert(result.message); // "Feedback submitted successfully!"
-            e.target.reset(); // Clear form on success
-        } else {
-            alert(result.message || 'Error submitting feedback.'); // Show error message
-            console.error(result.errors || 'Unknown error');
-        }
-    } catch (error) {
-        console.error('Request failed:', error);
-        alert('Error submitting feedback. Please try again later.');
+    if (panel) {
+      panel.addEventListener('click', function (e) {
+        if (e.target === panel) closeFeedback();
+      });
     }
-});
 
-  </script>
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeFeedback();
+    });
+
+    if (form) {
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var data = Object.fromEntries(new FormData(form).entries());
+        try {
+          var response = await fetch('/submit-feedback', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+          });
+          var result = await response.json().catch(function () { return {}; });
+          if (response.ok) {
+            alert(result.message || 'Feedback submitted successfully!');
+            form.reset();
+            closeFeedback();
+          } else {
+            alert((result.errors && result.errors[0] && result.errors[0].msg) || result.message || 'Error submitting feedback.');
+          }
+        } catch (error) {
+          console.error('Request failed:', error);
+          alert('Error submitting feedback. Please try again later.');
+        }
+      });
+    }
+  })();
+</script>
   
     <script>
       const newsletterForm = document.getElementById('newsletter-form');

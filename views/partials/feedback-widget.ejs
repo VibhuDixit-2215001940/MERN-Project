@@ -1,0 +1,71 @@
+<button type="button" id="popup" class="s2c-feedback-btn">Feedback</button>
+<div id="feedback-main" aria-hidden="true">
+  <div id="feedback-div">
+    <form action="/submit-feedback" method="post" class="s2c-form" id="feedback-form1">
+      <div class="s2c-field">
+        <label for="feedback-name">Name</label>
+        <input id="feedback-name" name="userr" type="text" required placeholder="Your name">
+      </div>
+      <div class="s2c-field">
+        <label for="feedback-email">Email</label>
+        <input id="feedback-email" name="uemail" type="email" required placeholder="you@example.com">
+      </div>
+      <div class="s2c-field">
+        <label for="feedback-comment">Comment</label>
+        <textarea id="feedback-comment" name="ucomment" rows="4" required placeholder="Share your feedback"></textarea>
+      </div>
+      <button type="submit" class="s2c-btn s2c-btn-primary">Send feedback</button>
+    </form>
+  </div>
+</div>
+<script>
+  (function () {
+    var btn = document.getElementById('popup');
+    var overlay = document.getElementById('feedback-main');
+    var form = document.getElementById('feedback-form1');
+
+    function openFeedback() {
+      overlay.classList.add('open');
+      overlay.setAttribute('aria-hidden', 'false');
+    }
+    function closeFeedback() {
+      overlay.classList.remove('open');
+      overlay.setAttribute('aria-hidden', 'true');
+    }
+
+    if (btn) btn.addEventListener('click', openFeedback);
+    if (overlay) {
+      overlay.addEventListener('click', function (e) {
+        if (e.target === overlay) closeFeedback();
+      });
+    }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeFeedback();
+    });
+
+    if (form) {
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var data = Object.fromEntries(new FormData(form).entries());
+        try {
+          var response = await fetch('/submit-feedback', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+          });
+          var result = await response.json().catch(function () { return {}; });
+          if (response.ok) {
+            alert(result.message || 'Feedback submitted successfully!');
+            form.reset();
+            closeFeedback();
+          } else {
+            alert((result.errors && result.errors[0] && result.errors[0].msg) || result.message || 'Error submitting feedback.');
+          }
+        } catch (err) {
+          console.error(err);
+          alert('Error submitting feedback. Please try again later.');
+        }
+      });
+    }
+  })();
+</script>

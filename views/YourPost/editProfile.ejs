@@ -1,38 +1,40 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edit Profile</title>
-    <link rel="stylesheet" type="text/css" href="/css/Profile.css" />
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css">
+  <%- include('../partials/s2c-head', { title: 'Edit Profile | Swipe2Clean' }) %>
 </head>
-<body>
-    <main>
-        <div class="container">
-            <h3>Edit Profile</h3>
-            <form action="/Profile/edit" method="POST" enctype="multipart/form-data"> <!-- Added enctype -->
-                <div>
-                    <label for="fname">First Name</label>
-                    <input type="text" name="fname" value="<%= user.fname %>" required />
-                </div>
-                <div>
-                    <label for="lname">Last Name</label>
-                    <input type="text" name="lname" value="<%= user.lname %>" required />
-                </div>
-                <div>
-                    <label for="email">Email</label>
-                    <input type="email" name="email" value="<%= user.email %>" required />
-                </div>
-                <div>
-                    <label for="profileImage">Profile Image</label>
-                    <input type="file" name="profileImage" accept="image/*" /> <!-- New input field -->
-                </div>
-                <button type="submit">Update Profile</button>
-            </form>
-            
-            
-        </div>
+<body class="s2c-page">
+  <%- include('../partials/community-nav', { user }) %>
+  <div class="s2c-layout">
+    <%- include('../partials/community-sidebar', { user, activeNav: 'feed' }) %>
+    <main class="s2c-main">
+      <h1 class="s2c-page-title">Edit profile</h1>
+      <p class="s2c-page-sub">Update your personal details and photo.</p>
+      <section class="s2c-card">
+        <form class="s2c-form" action="/Profile/edit" method="POST" enctype="multipart/form-data">
+          <div class="s2c-field">
+            <label for="fname">First name</label>
+            <input id="fname" type="text" name="fname" value="<%= user.fname || '' %>" required>
+          </div>
+          <div class="s2c-field">
+            <label for="lname">Last name</label>
+            <input id="lname" type="text" name="lname" value="<%= user.lname || '' %>" required>
+          </div>
+          <div class="s2c-field">
+            <label for="email">Email</label>
+            <input id="email" type="email" name="email" value="<%= user.email || '' %>" required>
+          </div>
+          <div class="s2c-field">
+            <label for="profileImage">Profile image</label>
+            <input id="profileImage" type="file" name="profileImage" accept="image/*">
+          </div>
+          <div style="display:flex;gap:0.75rem;flex-wrap:wrap">
+            <button type="submit" class="s2c-btn s2c-btn-primary">Save changes</button>
+            <a class="s2c-btn s2c-btn-ghost" href="/Profile">Cancel</a>
+          </div>
+        </form>
+      </section>
     </main>
+  </div>
 </body>
 </html>

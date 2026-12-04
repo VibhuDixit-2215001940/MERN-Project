@@ -1,37 +1,30 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Swipe2Clean</title>
-  <link rel="stylesheet" href="/css/Certificate.css" />
-  <link rel="icon" type="image/x-icon" href="images/logo.jpg" />
+  <%- include('../partials/s2c-head', { title: 'Certificate | Swipe2Clean' }) %>
 </head>
-<body>
-  <header>
-    <img src="images/logo.jpg" alt="Padhega India Logo" />
-    <h4>Get your certificate of Participation to</h4>
-    <h1>
-      <a href="/YourPost" target="_blank" rel="noopener noreferrer">#SwachtaSarvopari</a>
-    </h1>
-  </header>
-
-  <main id="certificate">
-    <button id="submitBtn">Get Certificate</button>
-  </main>
-
+<body class="s2c-page">
+  <%- include('../partials/community-nav') %>
+  <div class="s2c-layout">
+    <%- include('../partials/community-sidebar', { activeNav: 'certificate' }) %>
+    <main class="s2c-main">
+      <section class="s2c-card" style="text-align:center;padding:2.5rem 1.5rem">
+        <img src="/images/logo.jpg" alt="Swipe2Clean" style="width:72px;height:72px;border-radius:16px;margin:0 auto 1rem;object-fit:cover">
+        <h1 class="s2c-page-title">Participation certificate</h1>
+        <p class="s2c-page-sub">Download your Swachta Sarvopari appreciation certificate.</p>
+        <button id="submitBtn" class="s2c-btn s2c-btn-primary" type="button">Get certificate</button>
+      </section>
+    </main>
+  </div>
   <script>
-    document.getElementById("submitBtn").addEventListener("click", () => {
-      const link = document.createElement("a");
-      link.href = "images/Certificate.png";
-      link.download = "Certificate.png"; 
+    document.getElementById('submitBtn').addEventListener('click', () => {
+      const link = document.createElement('a');
+      link.href = '/images/Certificate.png';
+      link.download = 'Certificate.png';
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
-
-      setTimeout(() => {
-      window.location.href = "/YourPost";
-    }, 500); 
+      setTimeout(() => { window.location.href = '/YourPost'; }, 500);
     });
   </script>
 </body>

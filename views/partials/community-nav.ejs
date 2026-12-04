@@ -1,0 +1,18 @@
+<% 
+  const navUser = typeof user !== 'undefined' && user ? user : null;
+  const navName = navUser ? (navUser.fname || navUser.username || 'Member') : (typeof userName !== 'undefined' ? userName : 'Member');
+  const navImage = navUser && navUser.image ? navUser.image : (typeof userImage !== 'undefined' && userImage ? userImage : '/images/default.png');
+%>
+<nav class="s2c-shell-nav">
+  <a href="/YourPost" class="logo">Swipe2Clean</a>
+  <div class="search-bar">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <input type="search" placeholder="Search community">
+  </div>
+  <div class="s2c-shell-actions">
+    <a class="s2c-btn s2c-btn-primary" href="/CreatePost">Create</a>
+    <a class="s2c-avatar" href="/Profile" title="<%= navName %>">
+      <img src="<%= navImage %>" alt="<%= navName %>">
+    </a>
+  </div>
+</nav>

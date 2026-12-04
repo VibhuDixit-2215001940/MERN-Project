@@ -1,325 +1,108 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Swipe2Clean</title>
-    <!-- CSS -->
-    <link rel="stylesheet" type="text/css" href="/css/YourPost.css" />
-    <!-- Icons -->
-    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.8/css/line.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
-    <link rel="icon" type="image/x-icon" href="/images/logo.jpg">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/starability/2.3.1/starability-min.css">
-    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
-    
-    <style>
-        #map {
-            height: 550px;
-            /* change height here*/
-        }
-    </style>
+  <%- include('../partials/s2c-head', { title: 'Community Feed | Swipe2Clean' }) %>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
 </head>
-<body>
-    <nav>
-        <div class="container">
-            <h2 class="logo">Community</h2>
-            <div class="search-bar">
-                <i class="fa-solid fa-magnifying-glass"></i>
-                <input type="search" id="sec" placeholder="search"> 
-            </div>
-            <li>
-                <a class="menu-item" id="notification" href="#">
-                    <i class="fa-solid fa-envelope"><small class="notification-count">9+</small></i>
-                    
-                </a>
-            </li>
-            <div class="create">
-                <div class="profile-photo">
-                    <img src="<%= userImage ? userImage : 'images/default.png' %>" alt="Profile Picture">
+<body class="s2c-page">
+  <%- include('../partials/community-nav') %>
+  <div class="s2c-layout s2c-layout-feed">
+    <%- include('../partials/community-sidebar', { activeNav: 'feed' }) %>
+
+    <main class="s2c-main">
+      <div class="s2c-feed-head">
+        <div>
+          <h1 class="s2c-page-title">Community feed</h1>
+          <p class="s2c-page-sub">Cleanup updates from members near you.</p>
+        </div>
+        <a class="s2c-btn s2c-btn-ghost" href="/Sanitization">Disinfect</a>
+      </div>
+
+      <div class="s2c-feeds">
+        <% [1, 2].forEach(function () { %>
+          <article class="s2c-post">
+            <header class="s2c-post-head">
+              <div class="s2c-post-user">
+                <div class="s2c-avatar">
+                  <img src="<%= userImage ? userImage : '/images/default.png' %>" alt="Profile">
                 </div>
                 <div>
-                    <a href="/Sanitization">
-                        <label class="btn btn-primary" for="create-a-post">Disinfect</label>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </nav>
-        <button id="popup" class="feedback-button" onclick="toggle_visibility()" name="Feedback">Feedback</button>
-        <div id="feedback-main">
-            <div id="feedback-div">
-              <form action="/submit-feedback" method="post" class="form" id="feedback-form1" name="form1" enctype="multipart/form-data">
-                  <p class="name">
-                    <input name="userr" type="text" class="validate[required,custom[onlyLetter],length[0,100]] feedback-input" required placeholder="Name" id="feedback-name" />
+                  <a href="/Profile"><strong><%= userName || 'Member' %></strong></a>
+                  <p class="s2c-muted">
+                    15 min ago ·
+                    <i class="fa-solid fa-location-dot"></i>
+                    Beach Opp, BSA College Rd, Manoharpura
                   </p>
-                  <p class="email">
-                    <input name="uemail" type="email" class="validate[required,custom[email]] feedback-input" id="feedback-email" placeholder="Email" required />
-                  </p>
-                  <p class="text">
-                    <textarea name="ucomment" class="validate[required,length[6,300]] feedback-input" id="feedback-comment" required placeholder="Hey, I really love the site but I believe that you could incorporate some ... and also get rid of the ... on the section."></textarea>
-                  </p>
-                  <div class="feedback-submit">
-                    <input type="submit" value="SEND" id="feedback-button-blue" />
-                  </div>
-              </form>
-          </div>
-        </div>
-      
-    <main >
-        <div class="container">
-        <!-- Left -->
-        <div class="left">
-            <a href="/Profile" class="profile">
-                <div class="profile-photo">
-                    <img src="<%= userImage ? userImage : 'images/default.png' %>" alt="Profile Picture">
                 </div>
-                <div class="handel">
-                   <h4><%= userName ? userName : 'Guest' %> <i class="fa-solid fa-pen"></i></h4>
-                    <p class="text-muted">bio...      </p>
-                </div>
-            </a>
-            <!-- Side baar -->
-            <div class="sidebar">
-                <ul>
-                    <li>
-                        <a class="menu-item active" href="/YourPost">
-                            <i class="fa-solid fa-newspaper"></i>
-                            <span><h3>Feed</h3></span>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="menu-item" href="/Event">
-                            <i class="fa-solid fa-calendar-days"></i>
-                            <span><h3>Events</h3></span>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="menu-item" href="/Wallet">
-                            <i class="fa-solid fa-wallet"></i>
-                            <span><h3>Wallet</h3></span>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="menu-item" href="/Complain">
-                            <i class="fa-solid fa-triangle-exclamation"></i>
-                            <span><h3>Complain</h3></span>
-                        </a>
-                    </li>
-                   
-                    <li>
-                        <a class="menu-item" href="/leaderboard">
-                            <i class="fa-solid fa-trophy"></i>
-                            <span><h3>Leaderboard</h3></span>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="menu-item" href="/Certificate">
-                            <i class="fa-solid fa-certificate"></i>
-                            <span><h3>Certificate</h3></span>
-                        </a>
-                    </li>
-                   
-                   
-                    
-                    <li>
-                        <a class="menu-item" href="/logout">
-                            <i class="fa-solid fa-right-from-bracket"></i>
-                            <span><h3>Logout</h3></span>
-                        </a>
-                    </li>
-                </ul>
-            </div>
-            <!-- End of Side Bar -->
-            <a href="/CreatePost"><label for="create-post" class="btn btn-primary">Create Post</label></a>
-        </div>
-        <!-- Mid -->
-        <div class="middle">
-            <div class="feeds">
-                <!-- First Feed -->
-                <div class="feed">
-                    <div class="head">
-                        <div class="user">
-                            <div class="profile-photo">
-                                <img src="<%= userImage ? userImage : 'images/default.png' %>" alt="Profile Picture">
-                            </div>
-                            <div class="ingo">
-                                <a href="/Profile" class="profile"><h3><%= userName  %></h3></a>
-                                <small>15 Min ago : </small><a class="edit" href="#"><i class="fa-solid fa-location-dot"></i> Beach Opp, BSA College Rd, Manoharpura</a>
-                            </div>
-                        </div>
-                        
-                        <span class="edit" >
-                            <i class="fa-solid fa-ellipsis-vertical"></i>
-                        </span>
-                    </div>
-                    <div class="photo">
-                        <img src="images/img.jpg" alt="">
-                    </div>
-                    <div class="action-buttons">
-                        <div class="interaction-buttons">
-                            <span onclick="toggleLike(this)">
-                                <i class="fa-regular fa-heart"></i>
-                                <small>2.5k</small>
-                            </span>
-                            <span onclick="showComments(this)">
-                                <i class="fa-regular fa-comment"></i>
-                                <small>350</small>
-                            </span>
-                            <span onclick="sharePost(this)">
-                                <i class="fa-solid fa-share-nodes"></i>
-                                <small>100</small>
-                            </span>
-                        </div>
-                        <div class="bookmark">
-                            <span onclick="toggleBookmark(this)">
-                                <i class="fa-regular fa-bookmark"></i>
-                            </span>
-                        </div>
-                    </div>
-                        <div class="liked-by">
-                            <span>
-                                <img src="images/profile-10.jpg" alt="">
-                            </span>
-                            <span>
-                                <img src="images/profile-10.jpg" alt="">
-                            </span>
-                            <span>
-                                <img src="images/profile-10.jpg" alt="">
-                            </span>
-                            <p>Liked By <b>Sharad Chauhan</b> and <b>69 others</b></p>
-                        </div>
-                        <div class="caption">
-                            <p><b>Sharad Chauhan</b> Comment...................................................................</p>
-                        </div>
-                        <div class="text-muted">
-                            View all 255 comments
-                        </div>
-                </div>
-                 <!-- First Feed -->
-                <div class="feed">
-                    <div class="head">
-                        <div class="user">
-                            <div class="profile-photo">
-                                <img src="<%= userImage ? userImage : 'images/default.png' %>" alt="Profile Picture">
-                            </div>
-                            <div class="ingo">
-                                <h3><%= userName  %></h3>
-                                <small>15 Min ago : </small><a class="edit" href="#"><i class="fa-solid fa-location-dot"></i> Beach Opp, BSA College Rd, Manoharpura</a>
-                            </div>
-                        </div>
-                        
-                        <span class="edit" >
-                            <i class="fa-solid fa-ellipsis-vertical"></i>
-                        </span>
-                    </div>
-                    <div class="photo">
-                        <img src="images/img.jpg" alt="">
-                    </div>
-                    <div class="action-buttons">
-                        <div class="interaction-buttons">
-                            <span>
-                                <i class="fa-regular fa-heart"></i>
-                                <small>2.5k</small>
-                            </span>
-                            <span>
-                                <i class="fa-regular fa-comment"></i>
-                                <small>350</small>
-                            </span>
-                            <span>
-                                <i class="fa-solid fa-share-nodes"></i>
-                                <small>100</small>
-                            </span>
-                        </div>
-                        <div class="bookmark">
-                            <span>
-                                <i class="fa-regular fa-bookmark"></i>
-                            </span>
-                        </div>
-                    </div>
-                        <div class="liked-by">
-                            <span>
-                                <img src="images/profile-10.jpg" alt="">
-                            </span>
-                            <span>
-                                <img src="images/profile-10.jpg" alt="">
-                            </span>
-                            <span>
-                                <img src="images/profile-10.jpg" alt="">
-                            </span>
-                            <p>Liked By <b>Sharad Chauhan</b> and <b>69 others</b></p>
-                        </div>
-                        <div class="caption">
-                            <p><b>Sharad Chauhan</b> Comment...................................................................</p>
-                        </div>
-                        <div class="text-muted">
-                            View all 255 comments
-                        </div>
-                </div>
-        <!-- Right -->
-        <div class="right">
-            <div id="map">
+              </div>
+              <button type="button" class="s2c-icon-btn" aria-label="More">
+                <i class="fa-solid fa-ellipsis-vertical"></i>
+              </button>
+            </header>
 
+            <div class="s2c-post-photo">
+              <img src="/images/img.jpg" alt="Cleanup activity">
             </div>
 
+            <div class="s2c-post-actions">
+              <div class="s2c-post-interactions">
+                <button type="button" class="js-like">
+                  <i class="fa-regular fa-heart"></i><small>2.5k</small>
+                </button>
+                <button type="button" class="js-comment">
+                  <i class="fa-regular fa-comment"></i><small>350</small>
+                </button>
+                <button type="button" class="js-share">
+                  <i class="fa-solid fa-share-nodes"></i><small>100</small>
+                </button>
+              </div>
+              <button type="button" class="s2c-icon-btn js-bookmark" aria-label="Bookmark">
+                <i class="fa-regular fa-bookmark"></i>
+              </button>
+            </div>
 
-        </div>
-    </div>
+            <p class="s2c-post-liked">Liked by <strong>Sharad Chauhan</strong> and <strong>69 others</strong></p>
+            <p class="s2c-post-caption"><strong>Sharad Chauhan</strong> Great work by the community team.</p>
+            <button type="button" class="s2c-link-btn">View all 255 comments</button>
+          </article>
+        <% }) %>
+      </div>
     </main>
-    <script>
-        console.log("java on");
-        var map = L.map('map').setView([27.493585888098625, 77.67188101129034], 16);
-        // Carto tiles (OSM volunteer tiles block many cloud/app clients with 403)
-        L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-            attribution: '&copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>',
-            subdomains: 'abcd',
-            maxZoom: 20
-        }).addTo(map);
-        var marker1 = L.marker([27.493585888098625, 77.67188101129034]).addTo(map);
-        marker1.bindTooltip("🌳🌳🌳").openPopup();
-        marker1.bindPopup('Beach Opp, BSA College Rd, Manoharpura').openPopup();
-    </script>
-    <script>
-        function toggle_visibility() {
-   var e = document.getElementById('feedback-main');
-   if(e.style.display == 'block')
-      e.style.display = 'none';
-   else
-      e.style.display = 'block';
-        }
-  </script>
+
+    <aside class="s2c-map-card">
+      <h3>Nearby activity</h3>
+      <div id="map"></div>
+    </aside>
+  </div>
+
+  <%- include('../partials/feedback-widget') %>
+
   <script>
-    document.getElementById('feedback-form1').addEventListener('submit', async (e) => {
-      e.preventDefault();
-  
-      const formData = new FormData(e.target);
-      const data = Object.fromEntries(formData.entries());
-  
-      try {
-          const response = await fetch('/submit-feedback', {
-              method: 'POST',
-              headers: {
-                  'Content-Type': 'application/json'
-              },
-              body: JSON.stringify(data)
-          });
-  
-          const result = await response.json();
-  
-          if (response.ok) {
-              alert(result.message); // "Feedback submitted successfully!"
-              e.target.reset(); // Clear form on success
-          } else {
-              alert(result.message || 'Error submitting feedback.'); // Show error message
-              console.error(result.errors || 'Unknown error');
-          }
-      } catch (error) {
-          console.error('Request failed:', error);
-          alert('Error submitting feedback. Please try again later.');
+    (function () {
+      var map = L.map('map').setView([27.493585888098625, 77.67188101129034], 16);
+      // Esri streets — no API key required (Carto basemaps now require a key)
+      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+        attribution: 'Tiles &copy; Esri &mdash; Source: Esri, OpenStreetMap',
+        maxZoom: 19
+      }).addTo(map);
+      L.marker([27.493585888098625, 77.67188101129034])
+        .addTo(map)
+        .bindPopup('Beach Opp, BSA College Rd, Manoharpura')
+        .openPopup();
+
+      function flipIcon(btn) {
+        var icon = btn && btn.querySelector('i');
+        if (!icon) return;
+        icon.classList.toggle('fa-regular');
+        icon.classList.toggle('fa-solid');
+        btn.classList.toggle('is-active');
       }
-  });
-  
-    </script>
+
+      document.querySelectorAll('.js-like, .js-bookmark').forEach(function (btn) {
+        btn.addEventListener('click', function () { flipIcon(btn); });
+      });
+    })();
+  </script>
 </body>
 </html>
